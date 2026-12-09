@@ -1,0 +1,114 @@
+<p><strong>Short version:</strong> you need a domain you control, a card, and about 20 minutes. Sign up for Google Workspace, prove you own the domain, create a mailbox for each person, point the domain's MX record at Google, then add three small DNS records so your mail does not land in spam. Set hello@ and accounts@ up as free aliases, not paid seats. The rest of this post is those steps in order, with the exact records to paste.</p>
+<p>→ <strong><a href="https://referworkspace.app.goo.gl/7ika">Start the 14-day Google Workspace trial (10% off the first year through this link)</a></strong></p>
+<p><em>Disclosure: that is my referral link. If you go on to pay for Workspace, Google pays me a referral reward. It costs you nothing and does not change your price.</em></p>
+<h2>Before you start (5 minutes of thinking, not clicking)</h2>
+<ol>
+<li><strong>A domain.</strong> If you already have a website, you already have one; the email goes on the same domain, and nothing about the website changes. If you do not, buy one from any registrar before you start. A <strong>.com</strong> works everywhere; a <strong>.com.sg</strong> signals a Singapore company but needs a registered business (your ACRA UEN) and usually costs more per year. Google also offers to sell you a domain during sign-up, which is fine, but buying from a registrar you log into yourself keeps the domain in your hands if you ever leave Workspace.</li>
+<li><strong>Who needs a seat.</strong> One paid user per person who needs their own inbox. Shared addresses (hello@, accounts@, sales@) are free aliases or groups — step 6 below. During the 14-day trial you can create up to 10 users; after you add billing the limit lifts to 300.</li>
+<li><strong>Which plan.</strong> Business Starter (S$9.40 a user a month on annual billing) is enough for email, calendar and Meet. Pick Standard if the team will keep its files in Drive. Prices for every plan, annual versus flexible, are in <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-price-singapore-2026.html">Google Workspace Price Singapore 2026</a>, and the free <a href="https://claude.ai/artifact/BtHfSikcvkjN5giq36h31z">Workspace Cost Calculator SG</a> works out your head-count.</li>
+<li><strong>Registrar login.</strong> You will paste DNS records into your registrar's control panel (Vodien, Exabytes, GoDaddy, Namecheap, Cloudflare, Squarespace — any of them). Have the login ready.</li>
+</ol>
+<h2>Step 1 — Sign up (3 minutes)</h2>
+<p>Open the sign-up page through <a href="https://referworkspace.app.goo.gl/7ika">this link</a> so the first-year offer attaches to your account, then <strong>Start free trial</strong>. Google asks for:</p>
+<ul>
+<li>business name, number of employees, and country (<strong>Singapore</strong>);</li>
+<li>your name and a current email address (your @gmail.com is fine — it is only for account recovery);</li>
+<li>whether you have a domain. Choose <strong>Yes, I have one I can use</strong> and type it (<code>yourcompany.com</code>, without www);</li>
+<li>the first username. This becomes your admin account, e.g. <code>jane@yourcompany.com</code>. Pick a real person's address, not admin@; you can add admin@ as an alias later.</li>
+</ul>
+<p>No card is needed to start the trial. Google shows the final price, with any tax, on the billing page before you commit.</p>
+<h2>Step 2 — Prove you own the domain (2–10 minutes)</h2>
+<p>Workspace must confirm the domain is yours before it will deliver mail for it. The setup wizard offers two routes:</p>
+<ul>
+<li><strong>Automatic</strong>, if your registrar is one Google can connect to directly: you sign in to the registrar in a pop-up, approve, and Google adds the verification record (and often the MX record from step 4) for you.</li>
+<li><strong>Manual</strong>, for everyone else: Google gives you a TXT record that looks like <code>google-site-verification=abc123…</code>. In your registrar's DNS page add a record with <strong>Type TXT, Host/Name @ (or blank), Value</strong> = the string Google gave you. Save, go back to the wizard, click <strong>Verify</strong>. It usually passes within a few minutes; the wizard will keep retrying for up to 48 hours if your registrar is slow.</li>
+</ul>
+<p>Do not delete this TXT record afterwards; Google re-checks it.</p>
+<h2>Step 3 — Create every mailbox BEFORE you switch mail over (2 minutes)</h2>
+<p>This is the step people skip, and it is why their colleagues' mail bounces for an afternoon. In the Admin console go to <strong>Directory → Users → Add new user</strong> and create one user for each person, with a temporary password. Do this now, while mail is still arriving at your old provider, so that the moment you move the MX record every address already exists.</p>
+<p>If you are moving from an old mail host and have a lot of addresses, <strong>Add users in bulk</strong> takes a CSV.</p>
+<h2>Step 4 — Point mail at Google: the MX record (3 minutes, then waiting)</h2>
+<p>The MX record tells the internet which server receives mail for your domain. In your registrar's DNS page:</p>
+<ol>
+<li><strong>Delete</strong> every existing MX record (the ones for your old host, or the registrar's own mail). If you leave them, some mail keeps going to the old place.</li>
+<li><strong>Add</strong> one MX record: <strong>Host/Name @ (or blank), Priority 1, Value <code>smtp.google.com</code></strong> (end it with a dot if your registrar asks for a trailing dot). Accounts set up before 2023 use older values starting with "aspmx"; Google says those keep working, but the single <code>smtp.google.com</code> record is what it gives new accounts.</li>
+<li>Back in the Workspace wizard, click <strong>Activate Gmail</strong> (it may be labelled "Protect your domain / Set up Gmail"). Google checks for the record and keeps checking for up to 72 hours; most registrars publish the change within an hour.</li>
+</ol>
+<p>Send yourself a test message from a personal address once the wizard says Gmail is active. Until then, keep your old inbox open: mail that arrives during the switch goes wherever the sender's mail server happened to look up.</p>
+<h2>Step 5 — Stop your mail landing in spam: SPF, DKIM, DMARC (5 minutes)</h2>
+<p>Since 2024 Gmail and Yahoo require every sender's domain to authenticate with SPF or DKIM, and anyone sending in bulk to pass both plus DMARC; Microsoft's Outlook.com added the same rules for high-volume senders in 2025. Without these records your quotes to customers on Gmail or Outlook can go to spam. Three TXT records, all at your registrar:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Host/Name</th>
+<th>Type</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPF</td>
+<td>@ (or blank)</td>
+<td>TXT</td>
+<td><code>v=spf1 include:_spf.google.com ~all</code></td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td><code>google._domainkey</code></td>
+<td>TXT</td>
+<td>the long value Google generates for you (see below)</td>
+</tr>
+<tr>
+<td>DMARC</td>
+<td><code>_dmarc</code></td>
+<td>TXT</td>
+<td><code>v=DMARC1; p=none; rua=mailto:dmarc@yourcompany.com</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>SPF</strong>: a domain may have only one SPF record. If one already exists (for a newsletter tool or a website form), add <code>include:_spf.google.com</code> inside it rather than creating a second record.</li>
+<li><strong>DKIM</strong>: in the Admin console go to <strong>Apps → Google Workspace → Gmail → Authenticate email</strong>, choose your domain, <strong>Generate new record</strong> (2048-bit), paste the TXT record it shows into your registrar, wait up to 48 hours, then come back and click <strong>Start authentication</strong>. If you click Start before the record is live, Google tells you and you try again later.</li>
+<li><strong>DMARC</strong> with <code>p=none</code> only reports; it blocks nothing, so it is safe to add on day one. Create <code>dmarc@yourcompany.com</code> as an alias of your own mailbox (step 6) so the reports have somewhere to go. Tighten to <code>p=quarantine</code> after a few weeks of clean reports.</li>
+</ul>
+<h2>Step 6 — hello@, accounts@ and sales@ without paying for them (2 minutes)</h2>
+<p>Two free tools, and which to use:</p>
+<ul>
+<li><strong>Email alias</strong> — extra addresses that land in one person's inbox. Each user may have up to 30. Set it in <strong>Directory → Users → (the user) → User information → Alternate email addresses</strong>. Use it when one person owns the address: <code>accounts@</code> going to the bookkeeper, <code>admin@</code> going to you.</li>
+<li><strong>Google Group as a collaborative inbox</strong> — one address, several people. Create a group at <strong>Directory → Groups</strong>, add the members, set who can post to <strong>Anyone on the web</strong>, and turn on <em>Collaborative Inbox</em> in Google Groups so people can assign messages to each other. Use it for <code>hello@</code>, <code>support@</code>, <code>sales@</code>.</li>
+</ul>
+<p>Do not create a user called <code>info@</code> and share its password. It costs a seat, breaks 2-step verification, and leaves no record of who answered what.</p>
+<h2>Step 7 — Bring your old mail across (optional, 5 minutes to start, hours to finish)</h2>
+<ul>
+<li><strong>From an old @gmail.com</strong>: in the new Workspace Gmail open <strong>Settings → See all settings → Accounts → Import mail and contacts</strong>, sign in to the old account, choose what to import. It runs in the background for a day or two. Also set a forward on the old Gmail so stragglers arrive at the new address.</li>
+<li><strong>From Outlook, a web host's mailboxes or any IMAP server</strong>: the Admin console's <strong>Data migration</strong> tool copies mail per user from the old server's IMAP address; you need the old username and password for each mailbox.</li>
+<li><strong>Contacts and calendar</strong>: export CSV/ICS from the old system and import under Contacts and Calendar. Ten minutes for a small firm.</li>
+</ul>
+<h2>Step 8 — Last three settings (3 minutes)</h2>
+<ol>
+<li><strong>2-step verification</strong> for the admin account at least (<strong>Security → Authentication → 2-step verification</strong>), and ideally enforced for everyone after a 1-week grace period. The admin account controls the company's email; protect it like the bank login.</li>
+<li><strong>Billing before day 14.</strong> Admin console → <strong>Billing → Subscriptions</strong>: choose annual or flexible and add a Singapore card. If the trial ends with no payment method the account is suspended and incoming mail bounces until you add one. The referral offer is applied here; you will see the discounted first-year price on the page before you confirm.</li>
+<li><strong>Phones and signatures.</strong> Add the account to the Gmail app (it is an ordinary Google account) and set a signature with your company name and UEN if your invoices need it.</li>
+</ol>
+<h2>Checklist (print this)</h2>
+<ul>
+<li>☐ Domain in a registrar you can log into</li>
+<li>☐ Trial started through the link; admin user is a real person</li>
+<li>☐ Domain verified (TXT record stays in place)</li>
+<li>☐ All users created before the MX switch</li>
+<li>☐ Old MX records deleted; <code>smtp.google.com</code> priority 1 added; Gmail activated; test mail received</li>
+<li>☐ SPF, DKIM (generated, published, <em>Start authentication</em> clicked), DMARC <code>p=none</code></li>
+<li>☐ hello@/accounts@ as aliases or a Group, not paid seats</li>
+<li>☐ Old mail imported, old address forwarding</li>
+<li>☐ 2-step verification on the admin; card added before day 14</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Will my website go down when I change DNS?</strong> No. The website uses A/AAAA or CNAME records; mail uses MX. Only touch the records named above.</p>
+<p><strong>How long until mail arrives at Google?</strong> Usually within an hour of the MX change; DNS changes can take up to 48 hours to reach every mail server, which is why you keep the old inbox open for a day.</p>
+<p><strong>Can I keep using my @gmail.com too?</strong> Yes. Keep it, forward it, and import it (step 7). Many sole proprietors run the business domain in Workspace and leave the personal Gmail alone.</p>
+<p><strong>Do I need a .com.sg?</strong> No. Customers trust a tidy <code>name@yourcompany.com</code>. A .com.sg is a branding choice and needs your UEN at registration.</p>
+<p><strong>Does Workspace charge GST?</strong> Google's Singapore pricing page does not say; the billing page shows the final price before you confirm. The plans in SGD are in <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-price-singapore-2026.html">the price guide</a>.</p>
+<p><strong>Is there a promo code?</strong> No code exists; the referral link applies the 10% first-year offer at checkout. See <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-promo-code-singapore.html">the promo-code post</a>.</p>
+<p><em>Steps and DNS values follow Google's Workspace Admin Help pages as of 3 December 2026; Google changes its console menus from time to time, so if a label differs, search the Admin console for the setting name. Prices are from Google's public Singapore pricing page on the same date and <a href="https://workspace.google.com/pricing?hl=en_sg">that page</a> is authoritative. I am an independent Workspace user in Singapore, not affiliated with Google.</em></p>
+<p><strong>Related:</strong> <a href="https://workspacesg.blogspot.com/2026/12/moving-from-microsoft-365-to-google.html">Moving from Microsoft 365 to Google Workspace in Singapore: a migration checklist</a></p>

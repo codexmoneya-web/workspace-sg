@@ -1,0 +1,41 @@
+<p><strong>Short version:</strong> a small Singapore business on Microsoft 365 can move its email, calendars and contacts to Google Workspace in an afternoon of admin work plus a day or two of overlap. Google's built-in import tool copies mail, calendar and contacts straight from Exchange Online, does not delete anything on the Microsoft side, and can run a second "delta" pass to pick up mail that arrived during the move. The order of steps matters more than the tools: create users first, import, switch MX, import again, then cancel Microsoft.</p>
+<p>→ <strong><a href="https://referworkspace.app.goo.gl/7ika">Start a 14-day Google Workspace trial (10% off the first year through this link)</a></strong></p>
+<p><em>Disclosure: that is my referral link. If you go on to pay for Workspace, Google pays me a referral reward. It costs you nothing and does not change your price.</em></p>
+<h2>Should you move at all?</h2>
+<p>Move if your team already lives in Gmail-style search, Google Docs and Meet, or if most of your clients send you Google Docs links anyway. Stay on Microsoft 365 if your work depends on desktop Excel macros, Access databases or Teams calls with clients who insist on Teams. The prices are close; the side-by-side is in <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-vs-microsoft-365-for.html">Google Workspace vs Microsoft 365 for a Singapore small business</a>.</p>
+<h2>What Google's import tool moves</h2>
+<ul>
+<li><strong>Email, calendar and contacts</strong> from Exchange Online (Microsoft 365). Deleted and spam mail and extra calendars are optional.</li>
+<li><strong>It copies, it does not move.</strong> Nothing is changed or deleted in your Microsoft mailboxes, so you can stop halfway without losing anything.</li>
+<li><strong>Delta import:</strong> after the first run you can run it again to copy only new or changed items, which is how you catch mail that arrived during the switch.</li>
+<li><strong>Up to 1,000 users per import</strong>, far more than a small firm needs.</li>
+<li><strong>Not covered by the mail import:</strong> OneDrive and SharePoint files. Download and re-upload those to Google Drive, or use Google's separate file migration options if you have a lot.</li>
+</ul>
+<h2>Before you start (15 minutes)</h2>
+<ol>
+<li>A Microsoft 365 <strong>Global Administrator</strong> sign-in. The import tool connects with it.</li>
+<li>Access to your <strong>domain's DNS</strong> (the registrar or whoever hosts your DNS), because you will change MX records once.</li>
+<li>A list of every mailbox, shared mailbox and alias in Microsoft 365. Shared mailboxes such as <code>accounts@</code> usually become a Google Group or an alias, not a paid user.</li>
+<li>Pick a quiet day. A Friday afternoon switch gives the delta import the weekend.</li>
+</ol>
+<h2>The migration, in order</h2>
+<ol>
+<li><strong>Sign up for Workspace on the same domain</strong> and verify it with the TXT record Google gives you. Verification does not touch your mail; Microsoft keeps receiving everything. (Detailed sign-up and DNS steps: <a href="https://workspacesg.blogspot.com/2026/12/how-to-set-up-business-email-on-your.html">business email setup walkthrough</a>.)</li>
+<li><strong>Create every user in Workspace</strong> with the same address they have in Microsoft 365. The import only fills accounts that already exist and have a licence; it does not create them.</li>
+<li><strong>Run the first import:</strong> Admin console → Menu → Data → Data import &amp; export → Data import → Exchange Online → Import → Connect, sign in with the Microsoft Global Administrator, pick the users and what to bring (mail, calendar, contacts). You must be a Workspace super administrator. Large mailboxes take hours; let it run.</li>
+<li><strong>Switch MX</strong> at your DNS host: remove the Microsoft MX record and add <code>smtp.google.com</code> with priority 1. New mail starts landing in Gmail within minutes to a few hours; Google says up to 72 hours.</li>
+<li><strong>Fix SPF:</strong> replace <code>include:spf.protection.outlook.com</code> with <code>include:_spf.google.com</code> in your SPF record, then turn on DKIM in the Admin console (Apps → Google Workspace → Gmail → Authenticate email) and publish the key. Keep your DMARC record. Skipping this is the most common reason mail starts landing in clients' spam after a move.</li>
+<li><strong>Run a delta import</strong> the next day to copy anything that still arrived in Microsoft 365 during the switch.</li>
+<li><strong>Move files</strong> from OneDrive/SharePoint to Google Drive (shared drives for team folders).</li>
+<li><strong>Re-point everything that sends mail as you:</strong> website contact forms, invoicing software, the printer's scan-to-email, bank and IRAS/ACRA notifications if they go to a shared address.</li>
+<li><strong>Cancel Microsoft 365 last</strong>, after a week or two with no mail arriving there, and after exporting anything you still need. Annual Microsoft plans may not refund mid-term, so check your renewal date before you start.</li>
+</ol>
+<h2>What it costs</h2>
+<p>Workspace Business Starter is S$9.40 per user per month on the annual plan (Business Standard S$18.80, Business Plus S$29.40), before GST. A five-person firm on Business Standard pays 5 × S$18.80 × 12 = <strong>S$1,128 a year</strong>; through the referral link the first year is 10% less, <strong>S$1,015.20</strong>. Google also shows an introductory offer for new customers on its Singapore pricing page; the final price appears before you confirm. Work out your own team: <a href="https://claude.ai/artifact/BtHfSikcvkjN5giq36h31z">Workspace cost calculator (SGD)</a>. Full price list: <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-price-singapore-2026.html">Google Workspace Price Singapore 2026</a>.</p>
+<p>The import tool itself is included at no extra cost. You pay for both services only during the overlap, which is why cancelling Microsoft on time matters.</p>
+<h2>FAQ</h2>
+<p><strong>Will we lose old emails?</strong> No. The import copies them and leaves the originals in Microsoft 365 until you cancel.</p>
+<p><strong>Can staff keep using Outlook?</strong> Yes, Outlook can connect to Gmail, but most small teams switch to Gmail in the browser and the Gmail phone app.</p>
+<p><strong>Do we need an IT vendor?</strong> For under about 20 people with ordinary mailboxes, usually not. Bring one in if you have complex shared mailboxes, public folders or compliance archiving.</p>
+<p><strong>Is there a promo code?</strong> Google does not publish public promo codes. The referral link applies the 10% first-year offer at checkout. Details in <a href="https://workspacesg.blogspot.com/2026/12/google-workspace-promo-code-singapore.html">the promo-code post</a>.</p>
+<p><em>Steps follow Google's Admin Help for importing from Exchange Online (December 2026); menu names can change, and Google's help pages are authoritative. Prices are from Google's public Singapore pricing page and can change; <a href="https://workspace.google.com/pricing?hl=en_sg">Google's page</a> is authoritative. This blog is independent and not affiliated with Google or Microsoft.</em></p>

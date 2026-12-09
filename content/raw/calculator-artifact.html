@@ -1,0 +1,178 @@
+<title>Workspace Cost Calculator SG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one-column worksheet; inputs on the left, a tabular quote on the right at desktop width, stacked on a phone. */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1b1f1a; --muted:#5e665b; --line:#d9ded5;
+  --accent:#1e6b3a; --accent-fg:#ffffff; --tint:#e6f1e9; --warn:#8a5a00;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141714; --surface:#1c201c; --fg:#eef1ec; --muted:#a3ab9f; --line:#333a32;
+  --accent:#6fcf8f; --accent-fg:#0f1a12; --tint:#1f2f24; --warn:#e3b35a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141714; --surface:#1c201c; --fg:#eef1ec; --muted:#a3ab9f; --line:#333a32;
+  --accent:#6fcf8f; --accent-fg:#0f1a12; --tint:#1f2f24; --warn:#e3b35a; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:2rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.15;margin:0 0 .4rem;text-wrap:balance;font-weight:600}
+h2{font-size:1.1rem;margin:0 0 .75rem;font-weight:600}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 1.75rem}
+.eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.25rem;min-width:0}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+label{font-weight:500;font-size:.95rem}
+input[type=number],select{font:inherit;padding:.55rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:.4rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:400}
+.seg input{accent-color:var(--accent)}
+.seg label:has(input:checked){background:var(--tint);border-color:var(--accent)}
+.hint{font-size:.85rem;color:var(--muted)}
+.quote{display:grid;gap:.6rem}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted)}
+.row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:1.05rem;text-align:right}
+.big{background:var(--tint);border-radius:8px;padding:1rem 1.1rem;margin-bottom:.9rem}
+.big .eyebrow{color:var(--fg);opacity:.75}
+.big .num{font-family:var(--font-mono);font-size:clamp(1.6rem,4vw,2.1rem);font-variant-numeric:tabular-nums;line-height:1.1;margin:.2rem 0}
+.big .sub{font-size:.9rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--warn);margin-top:.75rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.picker li{margin:.35rem 0}
+.picker{padding-left:1.2rem;margin:.25rem 0 0}
+.cta{margin-top:1.5rem;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:1.25rem;display:grid;gap:.6rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;padding:.7rem 1.1rem;border-radius:6px;width:max-content;max-width:100%}
+.btn:hover{filter:brightness(1.08)}
+.small{font-size:.8rem;color:var(--muted)}
+a{color:var(--accent)}
+footer{margin-top:2rem;font-size:.8rem;color:var(--muted);max-width:70ch}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Singapore · SGD · prices checked 2 Dec 2026</div>
+  <h1>What will Google Workspace actually cost your team?</h1>
+  <p class="lede">Enter your head-count and pick a plan. The quote below shows year 1 with Google's new-customer discount, and what you pay from year 2 once standard pricing applies.</p>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="in-h">
+      <h2 id="in-h">Your team</h2>
+      <div class="field">
+        <label for="users">Number of users (mailboxes)</label>
+        <input type="number" id="users" min="1" max="300" value="5" inputmode="numeric">
+        <div class="hint">Each person who needs their own name@yourdomain mailbox. Shared inboxes such as hello@ are free aliases or groups.</div>
+      </div>
+      <div class="field">
+        <span class="eyebrow" id="plan-h">Plan</span>
+        <div class="seg" role="radiogroup" aria-labelledby="plan-h">
+          <label><input type="radio" name="plan" id="plan-starter" value="starter"> Business Starter</label>
+          <label><input type="radio" name="plan" id="plan-standard" value="standard" checked> Business Standard</label>
+          <label><input type="radio" name="plan" id="plan-plus" value="plus"> Business Plus</label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="eyebrow" id="bill-h">Billing</span>
+        <div class="seg" role="radiogroup" aria-labelledby="bill-h">
+          <label><input type="radio" name="bill" id="bill-annual" value="annual" checked> Annual commitment (16% cheaper)</label>
+          <label><input type="radio" name="bill" id="bill-flex" value="flex"> Flexible, month to month</label>
+        </div>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="intro" checked> Apply the new-customer offer (50% off for 12 months, first 20 users)</label>
+        <div class="hint">Shown on Google's Singapore pricing page for new customers. Users beyond the first 20 pay the standard rate from month 1.</div>
+      </div>
+
+      <h2 style="margin-top:1.25rem">Which plan do you need?</h2>
+      <ul class="picker">
+        <li><strong>Starter</strong> is enough if you mainly want business email on your own domain, Calendar and Meet calls up to 100 people. 30 GB per user is tight for people who live in Drive.</li>
+        <li><strong>Standard</strong> is the usual choice for small firms: 2 TB per user pooled, meeting recordings saved to Drive, appointment booking pages, eSignature, and Gemini inside Docs, Sheets and Gmail.</li>
+        <li><strong>Plus</strong> adds Vault (email retention and legal hold), 5 TB per user, advanced endpoint management and 500-person meetings. Pick it if a client, regulator or insurer asks about retention.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="out-h">
+      <h2 id="out-h">Your quote</h2>
+      <div class="big">
+        <div class="eyebrow">Year 1 total</div>
+        <div class="num" id="y1">—</div>
+        <div class="sub" id="y1sub"></div>
+      </div>
+      <div class="quote">
+        <div class="row"><span class="k">Year 1, per month (average)</span><span class="v" id="y1m">—</span></div>
+        <div class="row"><span class="k">From year 2, per month</span><span class="v" id="y2m">—</span></div>
+        <div class="row"><span class="k">From year 2, per year</span><span class="v" id="y2">—</span></div>
+        <div class="row"><span class="k">Standard price per user / month</span><span class="v" id="ppu">—</span></div>
+        <div class="row"><span class="k">Pooled storage for the team</span><span class="v" id="stor">—</span></div>
+        <div class="row"><span class="k">Saving vs. the other billing option, year 2</span><span class="v" id="save">—</span></div>
+      </div>
+      <p class="note" id="note"></p>
+
+      <h2 style="margin-top:1.5rem">Price list (per user per month)</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Plan</th><th class="n">Annual</th><th class="n">Flexible</th><th class="n">Year-1 offer</th><th>Storage</th></tr></thead>
+          <tbody>
+            <tr><td>Business Starter</td><td class="n">S$9.40</td><td class="n">S$11.20</td><td class="n">S$4.70 / 5.60</td><td>30 GB</td></tr>
+            <tr><td>Business Standard</td><td class="n">S$18.80</td><td class="n">S$22.40</td><td class="n">S$9.40 / 11.20</td><td>2 TB</td></tr>
+            <tr><td>Business Plus</td><td class="n">S$29.40</td><td class="n">S$35.20</td><td class="n">S$14.70 / 17.60</td><td>5 TB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Business plans stop at 300 users. Google shows the final price, including any tax, before you confirm sign-up. Source: <a href="https://workspace.google.com/pricing?hl=en_sg" rel="noopener">workspace.google.com/pricing (Singapore)</a>.</p>
+    </section>
+  </div>
+
+  <section class="cta">
+    <div class="eyebrow">Ready to try it</div>
+    <p style="margin:0">Google gives new customers a 14-day free trial. Signing up through the link below also attaches a referral promo offer to your account; you can still switch plans or cancel during the trial.</p>
+    <a class="btn" id="ref" href="https://referworkspace.app.goo.gl/7ika" rel="noopener">Start the 14-day free trial</a>
+    <p class="small">Disclosure: this is a referral link. If you go on to pay for Workspace, Google pays me a referral reward. It costs you nothing extra and does not change your price.</p>
+  </section>
+
+  <footer>Made in Singapore by an independent user of Google Workspace. Not affiliated with Google. Prices are copied from Google's public Singapore pricing page on the date shown above and can change; the page linked above is authoritative.</footer>
+</div>
+
+<script>
+(function(){
+  const P={
+    starter:{annual:9.40,flex:11.20,gb:30,name:'Business Starter'},
+    standard:{annual:18.80,flex:22.40,gb:2048,name:'Business Standard'},
+    plus:{annual:29.40,flex:35.20,gb:5120,name:'Business Plus'}
+  };
+  const $=id=>document.getElementById(id);
+  const sgd=n=>'S$'+n.toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const storage=gb=>gb>=1024?(gb/1024).toLocaleString('en-SG')+' TB':gb.toLocaleString('en-SG')+' GB';
+  function calc(){
+    let u=parseInt($('users').value,10); if(!(u>0)) u=1; if(u>300) u=300;
+    const plan=document.querySelector('input[name=plan]:checked').value;
+    const bill=document.querySelector('input[name=bill]:checked').value;
+    const intro=$('intro').checked;
+    const p=P[plan]; const rate=p[bill]; const other=p[bill==='annual'?'flex':'annual'];
+    const disc=intro?Math.min(u,20):0;
+    const m1=(disc*rate*0.5)+((u-disc)*rate);   // year-1 monthly
+    const m2=u*rate;                              // year-2 monthly
+    $('y1').textContent=sgd(m1*12);
+    $('y1sub').textContent=u+' user'+(u>1?'s':'')+' · '+p.name+' · '+(bill==='annual'?'annual commitment':'flexible billing')+(intro?' · '+disc+' discounted seat'+(disc>1?'s':''):'');
+    $('y1m').textContent=sgd(m1);
+    $('y2m').textContent=sgd(m2);
+    $('y2').textContent=sgd(m2*12);
+    $('ppu').textContent=sgd(rate);
+    $('stor').textContent=storage(p.gb*u)+' pooled';
+    const diff=(other-rate)*u*12;
+    $('save').textContent=sgd(Math.abs(diff))+(diff>=0?' cheaper':' dearer');
+    $('note').textContent = u>20&&intro ? 'Only the first 20 users get the year-1 discount; the other '+(u-20)+' pay the standard rate from month 1.' : (bill==='flex' ? 'Flexible billing lets you add or remove users any month; the annual plan is cheaper but charges for the full year.' : 'Annual commitment: you pay for the seats you commit to for the whole year, even if someone leaves.');
+  }
+  document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+  calc();
+})();
+</script>
