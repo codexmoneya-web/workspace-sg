@@ -19,7 +19,8 @@ RAW = {
  "/2026/12/moving-from-microsoft-365-to-google.html": "06-migrate", "/2026/12/free-gmail-vs-google-workspace-for-sole.html": "05-freegmail",
  "/2026/12/how-to-set-up-business-email-on-your.html": "04-setup", "/2026/12/google-workspace-vs-microsoft-365-for.html": "03-m365",
  "/2026/12/google-workspace-price-singapore-2026.html": "02-price", "/2026/12/google-workspace-promo-code-singapore.html": "01-promo",
- "/p/start-here-set-up-your-singapore.html": "start", "/p/about-workspace-sg-and-how-this-site.html": "about"}
+ "/p/start-here-set-up-your-singapore.html": "start", "/p/about-workspace-sg-and-how-this-site.html": "about",
+ "/p/google-workspace-deals-singapore.html": "deals"}
 # Topic clusters (GPT review §3A) — label shown on cards + article meta
 CLUSTER = {"01-promo": "Pricing & plans", "02-price": "Pricing & plans", "07-plans": "Pricing & plans", "11-invoices": "Pricing & plans",
  "04-setup": "Business email", "05-freegmail": "Business email", "12-admin": "Setup & admin",
@@ -52,7 +53,7 @@ SUB = {"12-admin": "Secure the admin account, set up recovery, a shared hello@ i
  "01-promo": "No public codes exist. How the 10% referral offer works and what Google's checkout decides."}
 NAV = [("Home", "/"), ("Start here", "/p/start-here-set-up-your-singapore.html"), ("Promo code & prices", "/2026/12/google-workspace-promo-code-singapore.html"),
  ("Set up email", "/2026/12/how-to-set-up-business-email-on-your.html"), ("Compare", "/2026/12/google-workspace-vs-microsoft-365-for.html"),
- ("Calculator", "/calculator.html"), ("About", "/p/about-workspace-sg-and-how-this-site.html")]
+ ("Calculator", "/calculator.html"), ("Deals", "/p/google-workspace-deals-singapore.html"), ("About", "/p/about-workspace-sg-and-how-this-site.html")]
 
 OLD_DISC = "Disclosure: that is my referral link. If you go on to pay for Workspace, Google pays me a referral reward. It costs you nothing and does not change your price."
 NEW_DISC = "Referral disclosure: this page contains my Google Workspace referral link. If you sign up through it and meet Google's eligibility requirements, Google pays me a referral reward. There is no extra fee for using the link; the 10% offer and your final subscription price are subject to Google's offer and checkout terms."
@@ -87,7 +88,7 @@ def header():
 
 def footer():
     return f"""<footer class="foot"><div class="wrap"><div class="fgrid"><div><strong>{NAME}</strong><p>{TAGLINE} Independent; not affiliated with Google or Microsoft. Prices are checked against Google's Singapore pricing page on the date shown in each guide.</p></div>
-<div><strong>Guides</strong><ul><li><a href="/p/start-here-set-up-your-singapore.html">Start here</a></li><li><a href="/2026/12/google-workspace-promo-code-singapore.html">Promo code &amp; the 10% offer</a></li><li><a href="/2026/12/google-workspace-price-singapore-2026.html">Prices in SGD</a></li><li><a href="/2026/12/how-to-set-up-business-email-on-your.html">Set up business email</a></li><li><a href="/calculator.html">Cost calculator</a></li></ul></div>
+<div><strong>Guides</strong><ul><li><a href="/p/start-here-set-up-your-singapore.html">Start here</a></li><li><a href="/2026/12/google-workspace-promo-code-singapore.html">Promo code &amp; the 10% offer</a></li><li><a href="/2026/12/google-workspace-price-singapore-2026.html">Prices in SGD</a></li><li><a href="/2026/12/how-to-set-up-business-email-on-your.html">Set up business email</a></li><li><a href="/calculator.html">Cost calculator</a></li><li><a href="/p/google-workspace-deals-singapore.html">Deals that really exist</a></li></ul></div>
 <div><strong>Site</strong><ul><li><a href="/p/about-workspace-sg-and-how-this-site.html">About &amp; disclosure</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div></div>
 <p class="fine">© {datetime.date.today().year} Workspace SG · Some links are referral links (disclosed on each page). Google Workspace is a trademark of Google LLC.</p></div></footer></body></html>"""
 
@@ -115,8 +116,8 @@ def article(url, key):
     lds = [jsonld(ORG)]
     if is_post:
         lds.append(jsonld({"@context": "https://schema.org", "@type": "BlogPosting", "headline": m["title"], "description": m["desc"], "datePublished": m["published"], "dateModified": m["updated"], "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME, "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}}, "mainEntityOfPage": SITE + url, "inLanguage": "en-SG", "keywords": ", ".join(m["labels"])}))
-        f = faq_ld(body)
-        if f: lds.append(jsonld(f))
+    f = faq_ld(body)
+    if f: lds.append(jsonld(f))
     cl = CLUSTER.get(key)
     metaline = (f'<p class="meta">{("<span class=\"tag\">" + cl + "</span> ") if cl else ""}Published {fmt(m["published"])}' + (f' · Updated {fmt(m["updated"])}' if m["updated"][:10] != m["published"][:10] else "") + ' · Prices checked on the date in the title; Google\'s Singapore pricing page is authoritative.</p>') if is_post else ""
     related = ""
@@ -155,7 +156,7 @@ def notfound():
     return head("Page not found | " + NAME, "Page not found.", "/404.html") + header() + '<main class="wrap article"><h1>Page not found</h1><p>Try the <a href="/p/start-here-set-up-your-singapore.html">Start here</a> checklist or the <a href="/">home page</a>.</p></main>' + footer()
 
 def sitemap():
-    urls = ["/", "/p/start-here-set-up-your-singapore.html", "/p/about-workspace-sg-and-how-this-site.html", "/calculator.html"] + [u for u in RAW if u.startswith("/2026")]
+    urls = ["/", "/p/start-here-set-up-your-singapore.html", "/p/about-workspace-sg-and-how-this-site.html", "/p/google-workspace-deals-singapore.html", "/calculator.html"] + [u for u in RAW if u.startswith("/2026")]
     def lm(u): return (SRC[u]["updated"][:10] if u in SRC else datetime.date.today().isoformat())
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{SITE}{u}</loc><lastmod>{lm(u)}</lastmod></url>' for u in urls) + '</urlset>'
 
