@@ -183,8 +183,8 @@ def header():
         else:
             links = "".join(f'<a href="{u}">{t}<span>{s}</span></a>' for t, u, s in target)
             items.append(f'<details class="dd"><summary>{label}</summary><div class="ddm">{links}</div></details>')
-    return (f'<header class="top"><div class="wrap bar">{wordmark()}<nav class="nav" id="nav" aria-label="Main">{"".join(items)}</nav>'
-            f'<a class="btn nav-cta" href="{CALC}" data-ev="cta_click" data-k="calc" data-pos="header">Calculate your cost</a>'
+    return (f'<header class="top"><div class="wrap bar">{wordmark()}<nav class="nav" id="nav" aria-label="Main">{"".join(items)}<a class="nav-trial" href="{REF}" rel="sponsored nofollow" data-ev="ref_click" data-k="google-workspace" data-pos="menu">Start the 14-day free trial <span>Referral link: Google pays Workspace SG a reward if you subscribe; no extra cost to you</span></a></nav>'
+            f'<a class="btn nav-cta" href="{REF}" rel="sponsored nofollow" data-ev="ref_click" data-k="google-workspace" data-pos="header" title="Referral link: if you subscribe, Google pays Workspace SG a referral reward at no extra cost to you">Start free trial</a>'
             '<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>')
 
 def footer():
@@ -192,7 +192,7 @@ def footer():
 <div><h2>Explore</h2><ul><li><a href="{U['start']}">Start here</a></li><li><a href="{U['04-setup']}">Business email</a></li><li><a href="{U['02-price']}">Google Workspace pricing</a></li></ul></div>
 <div><h2>Decide</h2><ul><li><a href="{U['03-m365']}">Compare</a></li><li><a href="{CALC}">Cost calculator</a></li><li><a href="{U['deals']}">Verified deals</a></li></ul></div>
 <div><h2>Site</h2><ul><li><a href="{U['about']}">About, method and disclosure</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/feed.xml">RSS</a></li></ul></div></div>
-<p class="fine">© {datetime.date.today().year} Workspace SG. Independent; not affiliated with Google LLC or Microsoft. Google Workspace is a trademark of Google LLC. Some links are referral links, disclosed on each page.</p></div></footer>
+<p class="fine">© {datetime.date.today().year} Workspace SG. Independent; not affiliated with Google LLC or Microsoft. Google Workspace is a trademark of Google LLC. Some links are referral links, disclosed on each page; the &lsquo;Start free trial&rsquo; button in the header and menu is one of them.</p></div></footer>
 <script src="/site.js" defer></script></body></html>"""
 
 def jsonld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
@@ -345,7 +345,8 @@ def home():
 {need("11-invoices", "Keep the paperwork straight", "Who bills you, how the 9% GST appears, and where to download tax invoices for IRAS.", "Invoices, GST and your UEN", "invoices")}</div></div></section>
 <section class="sec sec-alt" id="pricing"><div class="wrap"><div class="sec-head"><h2>Google Workspace prices in Singapore</h2><p>Per user per month on the annual plan, before 9% GST. Read from Google's Singapore pricing page on {CHECKED}; that page is authoritative.</p></div>
 <div class="grid3">{plan_html}</div>
-<div class="actions"><a class="btn" href="{U['02-price']}" data-ev="cta_click" data-k="pricing" data-pos="pricing">Check current plans and pricing</a><a class="tlink" href="{U['07-plans']}" data-ev="cta_click" data-k="plans" data-pos="pricing">Who each plan suits, and who it does not</a></div></div></section>
+<div class="actions"><a class="btn btn-primary" href="{REF}" rel="sponsored nofollow" data-ev="ref_click" data-k="google-workspace" data-pos="pricing">Start the 14-day free trial</a><a class="btn" href="{U['02-price']}" data-ev="cta_click" data-k="pricing" data-pos="pricing">Check current plans and pricing</a><a class="tlink" href="{U['07-plans']}" data-ev="cta_click" data-k="plans" data-pos="pricing">Who each plan suits, and who it does not</a></div>
+<p class="small refnote-home">{DISCLOSURE}</p></div></section>
 <section class="sec" id="calculate"><div class="wrap calc2"><div class="calc2-copy"><div class="eyebrow">Cost calculator</div><h2>Work out what you will actually pay</h2>
 <p>Google's pricing page shows a price per user. A business needs the monthly bill with GST, the first-year total, and what changes on a flexible plan.</p>
 <p class="small">Method: Google's published Singapore price multiplied by users, plus 9% GST. The referral offer is 10% off the first year, as Google displayed it on its annual prices on 9 December 2026. The final price is set at Google's checkout.</p>
