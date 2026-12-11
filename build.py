@@ -30,13 +30,14 @@ U = {  # key -> fixed published URL
  "07-plans": "/2026/12/google-workspace-business-starter-vs.html", "08-zoho": "/2026/12/google-workspace-vs-zoho-mail-and-zoho.html",
  "09-reseller": "/2026/12/google-workspace-in-singapore-buy.html", "10-grants": "/2026/12/is-there-government-grant-for-google.html",
  "11-invoices": "/2026/12/google-workspace-invoices-gst-and-uen.html", "12-admin": "/2026/12/google-workspace-for-23-person.html",
+ "13-cancel": "/2026/12/cancel-downgrade-or-renew-google-workspace-singapore.html",
  "start": "/p/start-here-set-up-your-singapore.html", "about": "/p/about-workspace-sg-and-how-this-site.html",
  "deals": "/p/google-workspace-deals-singapore.html"}
 CALC = "/calculator.html"
 RAWFILE = {"about": "about-v2"}
-POSTS = ["12-admin", "11-invoices", "10-grants", "09-reseller", "08-zoho", "07-plans", "06-migrate", "05-freegmail", "04-setup", "03-m365", "02-price", "01-promo"]
+POSTS = ["13-cancel", "12-admin", "11-invoices", "10-grants", "09-reseller", "08-zoho", "07-plans", "06-migrate", "05-freegmail", "04-setup", "03-m365", "02-price", "01-promo"]
 TYPE = {"01-promo": "deals", "deals": "deals", "02-price": "compare", "03-m365": "compare", "07-plans": "compare", "08-zoho": "compare", "09-reseller": "compare"}
-CLUSTER = {"01-promo": "Pricing and plans", "02-price": "Pricing and plans", "07-plans": "Pricing and plans", "11-invoices": "Pricing and plans",
+CLUSTER = {"01-promo": "Pricing and plans", "02-price": "Pricing and plans", "07-plans": "Pricing and plans", "11-invoices": "Pricing and plans", "13-cancel": "Pricing and plans",
  "04-setup": "Business email and setup", "05-freegmail": "Business email and setup", "12-admin": "Business email and setup",
  "03-m365": "Comparisons", "08-zoho": "Comparisons", "09-reseller": "Comparisons", "06-migrate": "Migration and grants", "10-grants": "Migration and grants",
  "deals": "Deals", "start": "Guides", "about": "About"}
@@ -54,17 +55,19 @@ TITLE = {
  "10-grants": "Is there a government grant for Google Workspace in Singapore?",
  "11-invoices": "Google Workspace invoices, GST and UEN in Singapore",
  "12-admin": "Google Workspace admin setup checklist for a small Singapore company",
+ "13-cancel": "Cancel, downgrade or renew Google Workspace: the Singapore rules",
  "start": "Start here: set up your Singapore business online",
  "about": "About Workspace SG: editorial policy, method and disclosure",
  "deals": "Google Workspace deals in Singapore (December 2026): every verified discount"}
-SHORT = {"12-admin": "Admin setup checklist for a small Singapore company", "11-invoices": "Workspace invoices, GST and your UEN",
+SHORT = {"13-cancel": "Cancel, downgrade or renew Google Workspace", "12-admin": "Admin setup checklist for a small Singapore company", "11-invoices": "Workspace invoices, GST and your UEN",
  "10-grants": "Is there a government grant for Google Workspace?", "09-reseller": "Buy from a Singapore reseller or direct from Google?",
  "08-zoho": "Google Workspace vs Zoho Mail and Zoho Workplace", "07-plans": "Business Starter vs Standard vs Plus: which plan?",
  "06-migrate": "Moving from Microsoft 365 to Google Workspace", "05-freegmail": "Free Gmail vs Google Workspace for a sole proprietor",
  "04-setup": "Set up business email on your own domain (20 minutes)", "03-m365": "Google Workspace vs Microsoft 365 for a Singapore SME",
  "02-price": "Google Workspace prices in Singapore, every plan in SGD", "01-promo": "Google Workspace promo code: what really exists",
  "start": "Start here: the 7-step setup checklist", "deals": "Verified Google Workspace deals in Singapore", "about": "About, method and disclosure"}
-DEK = {"12-admin": "Secure the admin account, set up recovery, a shared hello@ inbox and billing, in about 30 minutes.",
+DEK = {"13-cancel": "What cancelling costs on Flexible and Annual plans, when you can downgrade, and how to leave without losing mail.",
+ "12-admin": "Secure the admin account, set up recovery, a shared hello@ inbox and billing, in about 30 minutes.",
  "11-invoices": "Who bills you, how the 9% GST appears, and where to download tax invoices for IRAS.",
  "10-grants": "PSG ended in September 2026. What the EDGE Grant, bank bundles and Google's own offer still give you.",
  "09-reseller": "List prices, reseller bundles, bank packs, and how to switch later.",
@@ -110,13 +113,13 @@ CTA = {"calc": ("Calculate your business cost", CALC), "compare": ("Compare your
 NEXT = {"01-promo": ["qualify", "calc", "plans"], "deals": ["calc", "plans", "compare"], "02-price": ["calc", "plans", "qualify"], "07-plans": ["calc", "qualify", "compare"],
  "03-m365": ["calc", "pricing", "qualify"], "08-zoho": ["calc", "pricing", "compare"], "09-reseller": ["qualify", "calc", "pricing"], "10-grants": ["qualify", "calc", "pricing"],
  "11-invoices": ["calc", "pricing", "qualify"], "04-setup": ["sub", "plans", "qualify"], "05-freegmail": ["sub", "pricing", "compare"], "06-migrate": ["sub", "plans", "qualify"],
- "12-admin": ["sub", "plans", "qualify"], "start": ["sub", "compare", "qualify"], "calc-page": ["qualify", "plans", "compare"]}
+ "12-admin": ["sub", "plans", "qualify"], "13-cancel": ["plans", "pricing", "qualify"], "start": ["sub", "compare", "qualify"], "calc-page": ["qualify", "plans", "compare"]}
 NAV = [
  ("Explore", [("Start here", U["start"], "The 7-step setup checklist"), ("Business email", U["04-setup"], "Email on your own domain"), ("Google Workspace plans", U["07-plans"], "Starter, Standard or Plus"), ("Free Gmail or Workspace?", U["05-freegmail"], "For sole proprietors")]),
  ("Compare", [("Google Workspace vs Microsoft 365", U["03-m365"], "Priced in SGD, with a rule for choosing"), ("Google Workspace vs Zoho Mail", U["08-zoho"], "When the cheaper option is right"), ("Reseller or direct from Google", U["09-reseller"], "Three ways to buy")]),
  ("Calculate", CALC),
  ("Deals", [("Verified deals", U["deals"], "Real discounts, and what stacks"), ("Promo codes: what exists", U["01-promo"], "The 10% referral offer explained"), ("Grants", U["10-grants"], "What replaced PSG")]),
- ("Guides", [("Prices in Singapore", U["02-price"], "Every plan in SGD"), ("Set up business email", U["04-setup"], "MX, SPF, DKIM, DMARC"), ("Admin setup checklist", U["12-admin"], "30 minutes, small company"), ("Migrate from Microsoft 365", U["06-migrate"], "Order of steps and costs"), ("Invoices, GST and UEN", U["11-invoices"], "Tax invoices for IRAS")]),
+ ("Guides", [("Prices in Singapore", U["02-price"], "Every plan in SGD"), ("Set up business email", U["04-setup"], "MX, SPF, DKIM, DMARC"), ("Admin setup checklist", U["12-admin"], "30 minutes, small company"), ("Migrate from Microsoft 365", U["06-migrate"], "Order of steps and costs"), ("Invoices, GST and UEN", U["11-invoices"], "Tax invoices for IRAS"), ("Cancel, downgrade or renew", U["13-cancel"], "Exit rules before you commit")]),
  ("About", U["about"])]
 
 OLD_DISC = "Disclosure: that is my referral link. If you go on to pay for Workspace, Google pays me a referral reward. It costs you nothing and does not change your price."
@@ -227,7 +230,7 @@ def next_box(key, heading="Your next step", with_ref=True):
             f'<p class="next-ref">Decided on Google Workspace? {ref_link("Start the 14-day trial with the referral offer", "next")}: 10% off the first year for eligible new customers.'
             f'<span class="small">{DISCLOSURE}</span></p></section>')
 
-HOSTS = {"workspace.google.com": "Google Workspace, Singapore pricing page", "support.google.com": "Google Workspace Admin Help", "microsoft.com": "Microsoft 365 business plans, Singapore",
+HOSTS = {"knowledge.workspace.google.com": "Google Workspace Help", "workspace.google.com": "Google Workspace, Singapore pricing page", "support.google.com": "Google Workspace Admin Help", "microsoft.com": "Microsoft 365 business plans, Singapore",
  "zoho.com": "Zoho, Singapore pricing", "iras.gov.sg": "IRAS", "gobusiness.gov.sg": "GoBusiness", "enterprisesg.gov.sg": "Enterprise Singapore", "uob.com.sg": "UOB", "dbs.com.sg": "DBS", "exabytes.sg": "Exabytes Singapore"}
 
 def scope_css(css, scope=".calcw"):
@@ -319,7 +322,7 @@ def home():
         pill = f'<span class="pill">{tag}</span>' if tag else ""
         plan_html += (f'<div class="plan{" plan-pick" if tag else ""}"><div class="plan-head"><h3>{n}</h3>{pill}</div><div class="price"><b>{p}</b><span>per user / month</span></div>'
                       f'<small>{fx} on the flexible monthly plan</small><ul>{"".join(f"<li>{x}</li>" for x in fs)}</ul><p><b>Suits:</b> {s}</p></div>')
-    groups = [("Pricing and plans", ["02-price", "07-plans", "01-promo", "11-invoices"]), ("Business email and setup", ["04-setup", "05-freegmail", "12-admin"]), ("Comparisons", ["03-m365", "08-zoho", "09-reseller"]), ("Migration and grants", ["06-migrate", "10-grants"])]
+    groups = [("Pricing and plans", ["02-price", "07-plans", "01-promo", "11-invoices", "13-cancel"]), ("Business email and setup", ["04-setup", "05-freegmail", "12-admin"]), ("Comparisons", ["03-m365", "08-zoho", "09-reseller"]), ("Migration and grants", ["06-migrate", "10-grants"])]
     coll = ""
     for g, ks in groups:
         lis = "".join(f'<li><a href="{U[k]}">{e(SHORT[k])}</a></li>' for k in ks)
