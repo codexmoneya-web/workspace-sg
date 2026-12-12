@@ -130,3 +130,19 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .offers-h{margin:0 0 14px;font-size:24px;font-weight:700}
 .refnote{font-size:.88em;color:var(--muted)}
+/* 'Which plan?' picker */
+.pick{margin:0 0 32px;padding:26px 28px;background:var(--tint);border:1px solid var(--line);border-radius:16px}
+.pick h2{margin:0 0 16px;font-size:22px;font-family:var(--display);color:var(--ink)}
+.pick form{display:grid;gap:14px}
+.pick fieldset{margin:0;padding:0;border:0}.pick legend,.pk-n{display:block;font-weight:600;color:var(--ink);margin-bottom:6px;font-size:15px}
+.pk-opts{display:flex;flex-wrap:wrap;gap:8px}
+.pk-opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;font-size:15px;cursor:pointer}
+.pk-opts label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pk-q input{width:110px;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;font-size:16px}
+.pk-out{margin-top:18px}.pk-res{padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.pk-res .lab{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.pk-res b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);margin:2px 0 6px}.pk-res p{margin:0 0 10px;font-size:15px}
+.pk-res dl{margin:0 0 10px;display:grid;gap:6px}.pk-res dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}
+.pk-res dd{margin:0;font-weight:600;color:var(--ink);white-space:nowrap}
+.pk-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 8px}
+@media(max-width:700px){.pick{padding:20px}.pk-res dl div{flex-direction:column;gap:2px}}
