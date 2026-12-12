@@ -88,8 +88,12 @@ footer{margin-top:2rem;font-size:.8rem;color:var(--muted);max-width:70ch}
         </div>
       </div>
       <div class="field">
-        <label><input type="checkbox" id="intro" checked> Apply the new-customer offer (50% off for 12 months, first 20 users)</label>
-        <div class="hint">Shown on Google's Singapore pricing page for new customers. Users beyond the first 20 pay the standard rate from month 1.</div>
+        <label><input type="checkbox" id="intro" checked> Apply the new-customer offer (50% off, first 20 users)</label>
+        <div class="seg" role="radiogroup" aria-label="Offer length" id="term-seg">
+          <label><input type="radio" name="term" id="term-3" value="3" checked> Offer lasts 3 months (what the tiles say)</label>
+          <label><input type="radio" name="term" id="term-12" value="12"> Offer lasts 12 months (what the footnote says)</label>
+        </div>
+        <div class="hint">Google's Singapore pricing page states the term two ways (checked 12 December 2026): the banner says &ldquo;up to 50% off your first 3 months&rdquo; and the plan tiles say &ldquo;50% off for 3 months&rdquo;, the footnote says &ldquo;for 12 months&rdquo;. The checkout page shows the term that applies to you. Users beyond the first 20 pay the standard rate from month 1.</div>
       </div>
 
       <h2 style="margin-top:1.25rem">Which plan do you need?</h2>
@@ -120,7 +124,7 @@ footer{margin-top:2rem;font-size:.8rem;color:var(--muted);max-width:70ch}
       <h2 style="margin-top:1.5rem">Price list (per user per month)</h2>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Plan</th><th class="n">Annual</th><th class="n">Flexible</th><th class="n">Year-1 offer</th><th>Storage</th></tr></thead>
+          <thead><tr><th>Plan</th><th class="n">Annual</th><th class="n">Flexible</th><th class="n">With the 50% offer</th><th>Storage</th></tr></thead>
           <tbody>
             <tr><td>Business Starter</td><td class="n">S$9.40</td><td class="n">S$11.20</td><td class="n">S$4.70 / 5.60</td><td>30 GB</td></tr>
             <tr><td>Business Standard</td><td class="n">S$18.80</td><td class="n">S$22.40</td><td class="n">S$9.40 / 11.20</td><td>2 TB</td></tr>
@@ -157,12 +161,14 @@ footer{margin-top:2rem;font-size:.8rem;color:var(--muted);max-width:70ch}
     const plan=document.querySelector('input[name=plan]:checked').value;
     const bill=document.querySelector('input[name=bill]:checked').value;
     const intro=$('intro').checked;
+    document.querySelectorAll('input[name=term]').forEach(r=>r.disabled=!intro);
+    const term=intro?parseInt((document.querySelector('input[name=term]:checked')||{value:'3'}).value,10):0;
     const p=P[plan]; const rate=p[bill]; const other=p[bill==='annual'?'flex':'annual'];
     const disc=intro?Math.min(u,20):0;
-    const m1=(disc*rate*0.5)+((u-disc)*rate);   // year-1 monthly
+    const m1=((disc*rate*0.5*term)+(disc*rate*(12-term))+((u-disc)*rate*12))/12;   // year-1 average monthly: discounted seats pay 50% for `term` months, then full price
     const m2=u*rate;                              // year-2 monthly
     $('y1').textContent=sgd(m1*12);
-    $('y1sub').textContent=u+' user'+(u>1?'s':'')+' · '+p.name+' · '+(bill==='annual'?'annual commitment':'flexible billing')+(intro?' · '+disc+' discounted seat'+(disc>1?'s':''):'');
+    $('y1sub').textContent=u+' user'+(u>1?'s':'')+' · '+p.name+' · '+(bill==='annual'?'annual commitment':'flexible billing')+(intro?' · '+disc+' discounted seat'+(disc>1?'s':'')+' for '+term+' months':'');
     $('y1m').textContent=sgd(m1);
     $('y2m').textContent=sgd(m2);
     $('y2').textContent=sgd(m2*12);
@@ -170,7 +176,7 @@ footer{margin-top:2rem;font-size:.8rem;color:var(--muted);max-width:70ch}
     $('stor').textContent=storage(p.gb*u)+' pooled';
     const diff=(other-rate)*u*12;
     $('save').textContent=sgd(Math.abs(diff))+(diff>=0?' cheaper':' dearer');
-    $('note').textContent = u>20&&intro ? 'Only the first 20 users get the year-1 discount; the other '+(u-20)+' pay the standard rate from month 1.' : (bill==='flex' ? 'Flexible billing lets you add or remove users any month; the annual plan is cheaper but charges for the full year.' : 'Annual commitment: you pay for the seats you commit to for the whole year, even if someone leaves.');
+    $('note').textContent = u>20&&intro ? 'Only the first 20 users get the discount; the other '+(u-20)+' pay the standard rate from month 1.' : (bill==='flex' ? 'Flexible billing lets you add or remove users any month; the annual plan is cheaper but charges for the full year.' : 'Annual commitment: you pay for the seats you commit to for the whole year, even if someone leaves.');
   }
   document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
   calc();
