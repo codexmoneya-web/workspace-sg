@@ -159,7 +159,7 @@ def normalise(body):
         end = b.find("</p>", first.end()); end2 = b.find("</li>", first.end())
         cut = min(x for x in (end, end2) if x != -1) if (end != -1 or end2 != -1) else -1
         if cut != -1: b = b[:cut] + f' <span class="refnote">(Referral link: if you sign up through it and qualify, Google pays Workspace SG a referral reward, at no extra cost to you. <a href="{U["about"]}#how-this-site-earns-money-commercial-disclosure">Full disclosure</a>.)</span>' + b[cut:]
-    b = re.sub(r'<table border="1" cellpadding="6" style="border-collapse:collapse;">', "<table>", b)
+    b = re.sub(r'<table border="1" cellpadding="6" style="border-collapse:\s*collapse;">', "<table>", b)
     n = [0]
     def _tbl(m):
         n[0] += 1; return f'<div class="tscroll" tabindex="0" role="region" aria-label="Table {n[0]}, scrolls sideways on small screens">{m.group(1)}</div>'
@@ -271,6 +271,23 @@ def sources_box(body):
     return ('<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul>' + "".join(items) +
             "</ul><p>Read on the dates stated in this guide. Where a source and this guide disagree, the source is right.</p></section>")
 
+def picker(key):
+    """'Which plan?' picker: 4 questions -> plan, billing, monthly cost in SGD. Logic in static/site.js (#wsg-pick)."""
+    def q(name, legend, opts):
+        o = "".join(f'<label><input type="radio" name="{name}" value="{v}"{" checked" if i == 0 else ""}> {t}</label>' for i, (v, t) in enumerate(opts))
+        return f'<fieldset><legend>{legend}</legend><div class="pk-opts">{o}</div></fieldset>'
+    return (f'<section class="pick" id="which-plan" aria-labelledby="pick-h"><h2 id="pick-h">Which plan? Answer four questions</h2>'
+            f'<form id="wsg-pick" data-pos="{key}"><div class="pk-q"><label class="pk-n" for="pk-users">People who need their own mailbox</label>'
+            f'<input id="pk-users" type="number" min="1" max="300" value="3" inputmode="numeric"></div>'
+            + q("pk-files", "Will the team keep and share its files in Google Drive?", [("no", "No, mainly email and calendar"), ("yes", "Yes")])
+            + q("pk-meet", "Do you need to record meetings or host large video calls?", [("no", "No"), ("yes", "Record, or calls of up to 150"), ("big", "Calls of more than 150")])
+            + q("pk-keep", "Must you keep and search staff email for regulators, lawyers or auditors?", [("no", "No"), ("yes", "Yes")])
+            + q("pk-change", "Will your head-count change in the next 12 months?", [("no", "Probably not"), ("yes", "Yes, people may join or leave")])
+            + '</form><div class="pk-out" id="pk-out" aria-live="polite"><noscript>The picker needs JavaScript. The plan table below gives the same answer.</noscript></div>'
+            f'<p class="pk-cta"><a class="btn btn-primary" href="{REF}" rel="sponsored nofollow" data-ev="ref_click" data-k="google-workspace" data-pos="picker">Start the 14-day free trial</a>'
+            f'<a class="tlink" href="{CALC}" data-ev="cta_click" data-k="calc" data-pos="picker">Work out the exact bill, with GST</a></p>'
+            f'<p class="small">{DISCLOSURE} Offers may not combine; Google&rsquo;s checkout decides which applies. The picker follows Google&rsquo;s published plan features and Singapore prices (checked 12 December 2026); you can change plan later in the Admin console.</p></section>')
+
 def article(key):
     url = U[key]; m = SRC[url]; kind = TYPE.get(key, "guide")
     body = normalise(open(ROOT / f"content/raw/{RAWFILE.get(key, key)}.html").read())
@@ -288,6 +305,7 @@ def article(key):
     toc = ('<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in heads) + "</ol></nav>") if len(heads) >= 4 else ""
     extra_top = ""
     if key in GLANCE: extra_top += '<div class="glance">' + "".join(f"<div><b>{a}</b>{b}</div>" for a, b in GLANCE[key]) + "</div>"
+    if key in ("07-plans", "02-price"): extra_top += picker(key)
     if kind == "compare": extra_top += '<p class="assume">Pricing assumptions: SGD per user per month, before 9% GST, on annual commitment unless a row says otherwise. Each figure is read from the vendor\'s own Singapore pricing page on the date stated in the guide.</p>'
     if kind == "deals": extra_top += '<div class="offers"><h2 class="offers-h">Verified offers at a glance</h2>' + offer_cards(OFFERS if key == "deals" else OFFERS[:3]) + '<p class="note" style="margin-top:14px">Public promotions are open to anyone who meets the terms. The referral benefit is applied by a link, not a code; referral codes are never published here.</p></div>'
     title = TITLE[key]; desc = METADESC.get(key, m["desc"])
