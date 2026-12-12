@@ -78,7 +78,7 @@ DEK = {"13-cancel": "What cancelling costs on Flexible and Annual plans, when yo
  "04-setup": "Sign-up, domain check, MX, SPF, DKIM and DMARC records, and free hello@ aliases.",
  "03-m365": "Both priced in SGD per user, what each plan includes, and a plain rule for choosing.",
  "02-price": "Annual against flexible billing, GST, the introductory and referral offers, and worked examples for 1 to 25 people.",
- "01-promo": "No public codes exist. How the 10% referral offer works, who qualifies, and what Google's checkout decides.",
+ "01-promo": "Google issues no public promo codes; the one card-linked code we found is Visa's. How the 10% referral offer works, who qualifies, and what Google's checkout decides.",
  "start": "Seven steps from domain to tidy invoices, with our pick, one honest alternative and the real cost in SGD for each.",
  "deals": "The ways to pay less, who qualifies for each, what stacks, and what does not exist.",
  "about": "Who writes Workspace SG, how prices are checked, how corrections work and how the site earns money."}
@@ -102,8 +102,9 @@ GLANCE = {
               ("With 9% GST", "Starter on the annual plan is S$10.25 per user per month on the invoice.")]}
 OFFERS = [
  ("ref", "Referral benefit", "10% off the first year", [("Provider", "Google Workspace, through a referral link"), ("Who qualifies", "new Workspace customers on Business Starter, Standard or Plus; new domain only"), ("Expires", "no end date published"), ("Stacks", "with the annual-plan price"), ("Verified", "9 December 2026")]),
- ("pub", "Public promotion", "Google's introductory price", [("Provider", "Google, on its Singapore pricing page"), ("Who qualifies", "new customers; Google's checkout decides which offer applies"), ("Terms", "tiles say 50% off for 3 months; the footnote says first 20 users for 12 months"), ("Stacks", "not necessarily with the referral offer"), ("Verified", "10 December 2026")]),
- ("pub", "Public pricing", "About 16% less on the annual plan", [("Provider", "Google Workspace"), ("Who qualifies", "anyone"), ("Catch", "you pay for the committed seats for 12 months, even if someone leaves"), ("Stacks", "yes, the 10% is taken off the annual price"), ("Verified", "10 December 2026")]),
+ ("pub", "Public promotion", "Google's introductory price", [("Provider", "Google, on its Singapore pricing page"), ("Who qualifies", "new customers; Google's checkout decides which offer applies"), ("Terms", "banner and tiles say 50% off for 3 months; the footnote says first 20 users for 12 months"), ("Stacks", "not necessarily with the referral offer"), ("Verified", "12 December 2026")]),
+ ("pub", "Card offer", "Visa: 30% off Business Plus", [("Provider", "Visa, for Visa Business Signature or Business Infinite cards"), ("Who qualifies", "new or upgrading customers on Business Plus, paying with an eligible Visa Business card; once per customer"), ("Expires", "31 December 2026"), ("Stacks", "no, Visa says it cannot be grouped with any other offer or code"), ("Verified", "12 December 2026")]),
+ ("pub", "Public pricing", "About 16% less on the annual plan", [("Provider", "Google Workspace"), ("Who qualifies", "anyone"), ("Catch", "you pay for the committed seats for 12 months, even if someone leaves"), ("Stacks", "yes, the 10% is taken off the annual price"), ("Verified", "12 December 2026")]),
  ("pub", "Bank bundle", "UOB Start Digital: 6 months free", [("Provider", "UOB, through its partner"), ("Who qualifies", "businesses that take two Start Digital solutions; Starter up to 4 users"), ("Catch", "24-month contract; confirm the price after the free months"), ("Stacks", "no"), ("Verified", "8 December 2026")]),
  ("pub", "Bank bundle", "DBS Start Digital: 12 months free", [("Provider", "DBS, through its partner"), ("Who qualifies", "businesses new to both Workspace and the paired solution; 3 Starter users"), ("Catch", "must bundle with Xero or Talenox; confirm the price after month 12"), ("Stacks", "no"), ("Verified", "8 December 2026")]),
  ("pub", "Reseller price", "Reseller first-20-seat price", [("Provider", "a Singapore reseller (Exabytes as the example)"), ("Who qualifies", "anyone buying yearly plans through the reseller"), ("Catch", "card price on the same page is higher; migration is extra; ask for a written quote"), ("Stacks", "no, a reseller account cannot take a referral discount"), ("Verified", "8 December 2026")])]
@@ -231,7 +232,7 @@ def next_box(key, heading="Your next step", with_ref=True):
             f'<span class="small">{DISCLOSURE}</span></p></section>')
 
 HOSTS = {"knowledge.workspace.google.com": "Google Workspace Help", "workspace.google.com": "Google Workspace, Singapore pricing page", "support.google.com": "Google Workspace Admin Help", "microsoft.com": "Microsoft 365 business plans, Singapore",
- "zoho.com": "Zoho, Singapore pricing", "iras.gov.sg": "IRAS", "gobusiness.gov.sg": "GoBusiness", "enterprisesg.gov.sg": "Enterprise Singapore", "uob.com.sg": "UOB", "dbs.com.sg": "DBS", "exabytes.sg": "Exabytes Singapore"}
+ "zoho.com": "Zoho, Singapore pricing", "iras.gov.sg": "IRAS", "gobusiness.gov.sg": "GoBusiness", "enterprisesg.gov.sg": "Enterprise Singapore", "uob.com.sg": "UOB", "dbs.com.sg": "DBS", "exabytes.sg": "Exabytes Singapore", "visa.com.sg": "Visa Singapore, Google Workspace offer"}
 
 def scope_css(css, scope=".calcw"):
     """Prefix every selector of the embedded calculator's stylesheet so it cannot restyle the site shell."""
@@ -435,6 +436,7 @@ def main():
     (dist / "sitemap.xml").write_text(sitemap()); (dist / "feed.xml").write_text(feed())
     (dist / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (dist / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n" + ("  X-Robots-Tag: noindex, nofollow\n" if PREVIEW else "") + "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+    if not PREVIEW: (dist / "12513ccf55bc96342b9d5713934a141f.txt").write_text("12513ccf55bc96342b9d5713934a141f")  # IndexNow key (Bing/Yandex ping)
     (dist / "_redirects").write_text("/search /  302\n/search/* /  302\n/feeds/posts/default /feed.xml 301\n/feeds/posts/default?alt=rss /feed.xml 301\n")
     for f in ("site.css", "site.js", "favicon.svg"): shutil.copy(ROOT / "static" / f, dist / f)
     fonts = ROOT / "static/fonts"
