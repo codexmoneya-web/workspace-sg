@@ -288,6 +288,22 @@ def picker(key):
             f'<a class="tlink" href="{CALC}" data-ev="cta_click" data-k="calc" data-pos="picker">Work out the exact bill, with GST</a></p>'
             f'<p class="small">{DISCLOSURE} Offers may not combine; Google&rsquo;s checkout decides which applies. The picker follows Google&rsquo;s published plan features and Singapore prices (checked 12 December 2026); you can change plan later in the Admin console.</p></section>')
 
+KIT_URL = "https://sheetdiff.gumroad.com/l/workspace-setup-kit-sg"
+KIT_LEAD = {
+ "04-setup": "This guide as a working checklist: every step in order, with the DNS records written for you.",
+ "06-migrate": "Moving a team? The kit has a per-mailbox migration tracker and the cutover runbook from this guide.",
+ "12-admin": "The security steps from this guide as a workbook, plus joiner and leaver checklists for every staff change.",
+ "start": "Setting up Google Workspace yourself? The kit turns the setup steps into one checklist you can tick off.",
+}
+def kit_box(key):
+    """Own-product box (Workspace SG's Setup Kit, sold on Gumroad). Shown only on the pages in KIT_LEAD."""
+    if key not in KIT_LEAD: return ""
+    return (f'<aside class="kit" aria-labelledby="kit-h"><div class="kit-txt"><span class="lab">Our own product</span><h2 id="kit-h">Google Workspace Setup Kit, S$9.90</h2>'
+            f'<p>{KIT_LEAD[key]}</p><ul><li>36-step setup plan with Admin console paths</li><li>DNS records, with SPF and DMARC builders</li>'
+            f'<li>SGD cost calculator with GST</li><li>Microsoft 365 migration tracker</li><li>Joiner and leaver checklists, plus a 3-page PDF guide</li></ul>'
+            f'<p class="small">Excel and Google Sheets, instant download through Gumroad. Made by Workspace SG; independent, not affiliated with Google. The setup steps, DNS records and prices are all free in our guides; the kit adds fill-in builders, trackers and joiner/leaver checklists in one workbook.</p></div>'
+            f'<a class="btn btn-primary" href="{KIT_URL}" rel="noopener" data-ev="cta_click" data-k="setup-kit" data-pos="{key}">Get the Setup Kit</a></aside>')
+
 def article(key):
     url = U[key]; m = SRC[url]; kind = TYPE.get(key, "guide")
     body = normalise(open(ROOT / f"content/raw/{RAWFILE.get(key, key)}.html").read())
@@ -321,6 +337,7 @@ def article(key):
     sib = [k for k in POSTS if CLUSTER.get(k) == CLUSTER[key] and k != key] if is_post else []
     if sib: related = '<aside class="related" aria-labelledby="rel-h"><h2 id="rel-h">More in ' + CLUSTER[key] + "</h2><ul>" + "".join(f'<li><a href="{U[k]}">{e(SHORT[k])}</a></li>' for k in sib) + "</ul></aside>"
     nxt = next_box(key) if key != "about" else ""
+    nxt = kit_box(key) + nxt
     out = head(title + " | " + NAME, desc, url, "".join(lds), article=is_post) + header()
     out += (f'<main id="main" class="wrap article{" wide" if kind != "guide" else ""}"{" data-track-compare" if kind == "compare" else ""}><article>{crumbs}<h1>{e(title)}</h1><p class="dek">{e(DEK[key])}</p>{metaline}'
             f'{answer}{extra_top}{toc}<div class="body">{body}</div>{nxt}{sources_box(body)}{author_box()}</article>{related}</main>') + footer()
@@ -401,7 +418,7 @@ def home():
 <div class="grid4 trust"><div><h3>Independent</h3><p>Not a reseller and not affiliated with Google or Microsoft. Nobody pays to appear here.</p></div>
 <div><h3>Dated and sourced</h3><p>Every price is read from the vendor's own Singapore page on a stated date and re-checked each month.</p></div>
 <div><h3>Honest about fit</h3><p>Each guide says who should not buy: Zoho Mail for email only, Microsoft 365 for desktop Excel teams.</p></div>
-<div><h3>One disclosed income</h3><p>A referral reward from Google when a reader signs up through the disclosed link. Nothing from Microsoft, Zoho, banks or resellers.</p></div></div>
+<div><h3>Disclosed income only</h3><p>A referral reward from Google when a reader signs up through the disclosed link, sales of our own S$9.90 Setup Kit, and Claude usage credits from a disclosed guest pass. Nothing from Microsoft, Zoho, banks or resellers.</p></div></div>
 <div class="disc" style="margin-top:56px"><div><h3 style="margin:0 0 6px;font-size:18px">Editorial and referral disclosure</h3><p>Written and maintained by the {AUTHOR["name"]}. Some pages contain a Google Workspace referral link; if you sign up through it and meet Google's eligibility requirements, Google pays Workspace SG a referral reward. There is no extra fee for using the link, and your final price is set at Google's checkout.</p></div>
 <a class="tlink" href="{U['about']}">How this site is researched and funded</a></div></div></section>
 </main><script>window.WSG_INDEX={json.dumps(index, ensure_ascii=False)};</script>""" + footer()
