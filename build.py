@@ -77,7 +77,7 @@ DEK = {"13-cancel": "What cancelling costs on Flexible and Annual plans, when yo
  "05-freegmail": "What S$9.40 a month adds, the free domain-forwarding workaround, and its catch.",
  "04-setup": "Sign-up, domain check, MX, SPF, DKIM and DMARC records, and free hello@ aliases.",
  "03-m365": "Both priced in SGD per user, what each plan includes, and a plain rule for choosing.",
- "02-price": "Annual against flexible billing, GST, the first-year offers, and worked examples for 1 to 25 people.",
+ "02-price": "Annual against flexible billing, GST, the introductory and referral offers, and worked examples for 1 to 25 people.",
  "01-promo": "No public codes exist. How the 10% referral offer works, who qualifies, and what Google's checkout decides.",
  "start": "Seven steps from domain to tidy invoices, with our pick, one honest alternative and the real cost in SGD for each.",
  "deals": "The ways to pay less, who qualifies for each, what stacks, and what does not exist.",
@@ -403,7 +403,7 @@ def calculator():
     theme = ("<style>.calcw{--accent:#1D5BBF;--accent-fg:#fff;--tint:#EEF3FB;--bg:#FBFAF6;--surface:#fff;--fg:#0E1A30;--muted:#586273;--line:#E3DFD5;--warn:#7A4A00;color-scheme:light;"
              "--font-body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:Inter,system-ui,sans-serif;font-family:var(--font-body);color:var(--fg)}"
              ".calcw{background:var(--bg)}.calcw h1,.calcw h2{font-family:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif}</style>")
-    out = head("Google Workspace cost calculator (SGD, with GST) | " + NAME, "Work out what Google Workspace costs your Singapore business per month and per year, in SGD with 9% GST, annual vs flexible, with the first-year referral offer applied.", CALC, jsonld(ORG)) + header()
+    out = head("Google Workspace cost calculator (SGD, with GST) | " + NAME, "Work out what Google Workspace costs your Singapore business per month and per year, in SGD with 9% GST, annual vs flexible, with Google's introductory offer applied.", CALC, jsonld(ORG)) + header()
     extra = f'<div class="calc-extra">{next_box("calc-page", "What to do with this number", with_ref=False)}{author_box()}</div>'
     out += '<main id="main" class="calc"><div class="calcw">' + art + theme + "</div>" + extra + "</main>" + footer()
     return out
