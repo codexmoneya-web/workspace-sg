@@ -146,3 +146,8 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance}
 .pk-res dd{margin:0;font-weight:600;color:var(--ink);white-space:nowrap}
 .pk-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 8px}
 @media(max-width:700px){.pick{padding:20px}.pk-res dl div{flex-direction:column;gap:2px}}
+/* Setup Kit box (own product) */
+.kit{margin:44px 0 0;padding:26px 28px;background:var(--band);border:1px solid var(--line);border-radius:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
+.kit-txt{flex:1 1 420px}.kit .lab{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kit h2{margin:4px 0 8px;font-size:22px;font-family:var(--display);color:var(--ink)}.kit p{margin:0 0 10px}.kit ul{margin:0 0 10px;padding-left:20px;font-size:15px}
+@media(max-width:700px){.kit{padding:20px}.kit .btn{width:100%}}
