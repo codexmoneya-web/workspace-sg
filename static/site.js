@@ -127,3 +127,48 @@
     });
   }
 })();
+
+/* ---------- 'Which plan?' picker (#wsg-pick): Google's Singapore prices, checked 12 Dec 2026 ---------- */
+(function () {
+  'use strict';
+  var f = document.getElementById('wsg-pick'), out = document.getElementById('pk-out');
+  if (!f || !out) return;
+  var P = { starter: ['Business Starter', 9.40, 11.20], standard: ['Business Standard', 18.80, 22.40], plus: ['Business Plus', 29.40, 35.20] };
+  var last = null;
+  function val(n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : 'no'; }
+  function money(x) { return 'S$' + x.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function run() {
+    var u = parseInt(document.getElementById('pk-users').value, 10);
+    if (!(u >= 1)) u = 1; if (u > 300) u = 300;
+    var inp = document.getElementById('pk-users'); if (document.activeElement !== inp && String(u) !== inp.value) inp.value = u;
+    var plan = 'starter', why = 'email, calendar and Meet on your own domain, with 30 GB of pooled storage per user, is all you described.';
+    if (val('pk-files') === 'yes' || val('pk-meet') === 'yes') {
+      plan = 'standard';
+      why = val('pk-files') === 'yes' ? 'shared files need room: Standard pools 2 TB per user against Starter&rsquo;s 30 GB'
+                                      : 'Starter cannot record meetings and caps calls at 100 people; Standard records and takes 150';
+      why += '.';
+    }
+    if (val('pk-meet') === 'big') { plan = 'plus'; why = 'video calls of more than 150 people need Business Plus, which takes 500.'; }
+    if (val('pk-keep') === 'yes') { plan = 'plus'; why = 'keeping and searching staff email for regulators or lawyers needs Vault, which starts at Business Plus.'; }
+    var flex = val('pk-change') === 'yes', p = P[plan], unit = flex ? p[2] : p[1], m = unit * u;
+    var bill = flex ? 'Flexible (month to month)' : 'Annual plan';
+    var billWhy = flex ? 'you can add or remove people any month; it costs about 19% more per seat.' : 'about 16% cheaper per seat; you pay for the committed seats for 12 months.';
+    var intro = Math.min(u, 20) * unit * 0.5;
+    out.innerHTML = '<div class="pk-res"><span class="lab">Our pick</span><b>' + p[0] + ', ' + bill + '</b>' +
+      '<p>Why: ' + why + ' Billing: ' + billWhy + '</p>' +
+      '<dl><div><dt>' + u + ' × ' + money(unit) + ', before GST</dt><dd>' + money(m) + ' a month</dd></div>' +
+      '<div><dt>With 9% GST</dt><dd>' + money(m * 1.09) + ' a month</dd></div>' +
+      (flex ? '' : '<div><dt>While Google&rsquo;s 50% new-customer offer applies (first 20 users; Google shows 3 months)</dt><dd>' + money((m - intro) * 1.09) + ' a month</dd></div>') + '</dl>' +
+      '<p class="small">Google&rsquo;s checkout shows the final price and which offer applies before you pay. Plans can be changed later in the Admin console.</p></div>';
+    var cta = document.querySelector('.pick .pk-cta .btn-primary');
+    if (cta) cta.textContent = 'Start the 14-day free trial (pick ' + p[0] + ' at sign-up)';
+    var k = plan + (flex ? '-flex' : '-annual');  /* one event per changed answer, none on page load */
+    if (last !== null && k !== last && window.wsgEvent) window.wsgEvent('picker', { k: k, pos: f.getAttribute('data-pos') || '' });
+    last = k;
+  }
+  var t = null;
+  f.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 400); });
+  f.addEventListener('change', function () { clearTimeout(t); run(); });
+  f.addEventListener('submit', function (ev) { ev.preventDefault(); });
+  run();
+})();
