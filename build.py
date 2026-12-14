@@ -32,7 +32,7 @@ U = {  # key -> fixed published URL
  "11-invoices": "/2026/12/google-workspace-invoices-gst-and-uen.html", "12-admin": "/2026/12/google-workspace-for-23-person.html",
  "13-cancel": "/2026/12/cancel-downgrade-or-renew-google-workspace-singapore.html",
  "start": "/p/start-here-set-up-your-singapore.html", "about": "/p/about-workspace-sg-and-how-this-site.html",
- "deals": "/p/google-workspace-deals-singapore.html"}
+ "deals": "/p/google-workspace-deals-singapore.html", "tools": "/p/recommended-tools-for-singapore-smes.html"}
 CALC = "/calculator.html"
 EC = "/email-security-check.html"
 # Email Security Fix Pack on Gumroad: fill both on deploy day (product must exist, licence keys ON). Empty = buy box hidden.
@@ -44,7 +44,7 @@ TYPE = {"01-promo": "deals", "deals": "deals", "02-price": "compare", "03-m365":
 CLUSTER = {"01-promo": "Pricing and plans", "02-price": "Pricing and plans", "07-plans": "Pricing and plans", "11-invoices": "Pricing and plans", "13-cancel": "Pricing and plans",
  "04-setup": "Business email and setup", "05-freegmail": "Business email and setup", "12-admin": "Business email and setup",
  "03-m365": "Comparisons", "08-zoho": "Comparisons", "09-reseller": "Comparisons", "06-migrate": "Migration and grants", "10-grants": "Migration and grants",
- "deals": "Deals", "start": "Guides", "about": "About"}
+ "deals": "Deals", "start": "Guides", "about": "About", "tools": "Guides"}
 # H1 + <title>: one clear intent each. The long original titles are kept as the dek/description, not as the title tag.
 TITLE = {
  "01-promo": "Google Workspace promo code Singapore: what really exists (December 2026)",
@@ -62,14 +62,15 @@ TITLE = {
  "13-cancel": "Cancel, downgrade or renew Google Workspace: the Singapore rules",
  "start": "Start here: set up your Singapore business online",
  "about": "About Workspace SG: editorial policy, method and disclosure",
- "deals": "Google Workspace deals in Singapore (December 2026): every verified discount"}
+ "deals": "Google Workspace deals in Singapore (December 2026): every verified discount",
+ "tools": "Recommended tools and templates for a Singapore small business"}
 SHORT = {"13-cancel": "Cancel, downgrade or renew Google Workspace", "12-admin": "Admin setup checklist for a small Singapore company", "11-invoices": "Workspace invoices, GST and your UEN",
  "10-grants": "Is there a government grant for Google Workspace?", "09-reseller": "Buy from a Singapore reseller or direct from Google?",
  "08-zoho": "Google Workspace vs Zoho Mail and Zoho Workplace", "07-plans": "Business Starter vs Standard vs Plus: which plan?",
  "06-migrate": "Moving from Microsoft 365 to Google Workspace", "05-freegmail": "Free Gmail vs Google Workspace for a sole proprietor",
  "04-setup": "Set up business email on your own domain (20 minutes)", "03-m365": "Google Workspace vs Microsoft 365 for a Singapore SME",
  "02-price": "Google Workspace prices in Singapore, every plan in SGD", "01-promo": "Google Workspace promo code: what really exists",
- "start": "Start here: the 7-step setup checklist", "deals": "Verified Google Workspace deals in Singapore", "about": "About, method and disclosure"}
+ "start": "Start here: the 7-step setup checklist", "deals": "Verified Google Workspace deals in Singapore", "about": "About, method and disclosure", "tools": "Recommended tools and templates"}
 DEK = {"13-cancel": "What cancelling costs on Flexible and Annual plans, when you can downgrade, and how to leave without losing mail.",
  "12-admin": "Secure the admin account, set up recovery, a shared hello@ inbox and billing, in about 30 minutes.",
  "11-invoices": "Who bills you, how the 9% GST appears, and where to download tax invoices for IRAS.",
@@ -85,9 +86,11 @@ DEK = {"13-cancel": "What cancelling costs on Flexible and Annual plans, when yo
  "01-promo": "Google issues no public promo codes; the one card-linked code we found is Visa's. How the 10% referral offer works, who qualifies, and what Google's checkout decides.",
  "start": "Seven steps from domain to tidy invoices, with our pick, one honest alternative and the real cost in SGD for each.",
  "deals": "The ways to pay less, who qualifies for each, what stacks, and what does not exist.",
- "about": "Who writes Workspace SG, how prices are checked, how corrections work and how the site earns money."}
+ "about": "Who writes Workspace SG, how prices are checked, how corrections work and how the site earns money.",
+ "tools": "Our own Setup Kit and Email Fix Pack, plus six well-reviewed third-party templates, with one honest line on who each is for and how we earn from the links."}
 METADESC = {"deals": "The real ways to pay less for Google Workspace in Singapore in December 2026, who qualifies, what stacks, and what is a myth. Checked monthly.",
- "about": "Workspace SG is an independent Singapore guide to business software. Editorial policy, how prices are checked, corrections and referral disclosure."}
+ "about": "Workspace SG is an independent Singapore guide to business software. Editorial policy, how prices are checked, corrections and referral disclosure.",
+ "tools": "A disclosed shortlist for a Singapore small business on Google Workspace: our Setup Kit and Email Fix Pack, plus six well-reviewed Google Sheets and Notion templates and who each is for."}
 GLANCE = {
  "03-m365": [("Choose Google Workspace if", "you work in the browser, share documents more than you email them, and want the larger pooled storage at the mid tier."),
              ("Choose Microsoft 365 if", "your people live in desktop Excel and Word, and clients send .docx and .xlsx all day."),
@@ -120,7 +123,7 @@ NEXT = {"01-promo": ["qualify", "calc", "plans"], "deals": ["calc", "plans", "co
  "11-invoices": ["calc", "pricing", "qualify"], "04-setup": ["sub", "plans", "qualify"], "05-freegmail": ["sub", "pricing", "compare"], "06-migrate": ["sub", "plans", "qualify"],
  "12-admin": ["sub", "plans", "qualify"], "13-cancel": ["plans", "pricing", "qualify"], "start": ["sub", "compare", "qualify"], "calc-page": ["qualify", "plans", "compare"]}
 NAV = [
- ("Explore", [("Start here", U["start"], "The 7-step setup checklist"), ("Business email", U["04-setup"], "Email on your own domain"), ("Google Workspace plans", U["07-plans"], "Starter, Standard or Plus"), ("Free Gmail or Workspace?", U["05-freegmail"], "For sole proprietors"), ("Email security check", EC, "Free SPF, DKIM, DMARC check")]),
+ ("Explore", [("Start here", U["start"], "The 7-step setup checklist"), ("Business email", U["04-setup"], "Email on your own domain"), ("Google Workspace plans", U["07-plans"], "Starter, Standard or Plus"), ("Free Gmail or Workspace?", U["05-freegmail"], "For sole proprietors"), ("Email security check", EC, "Free SPF, DKIM, DMARC check"), ("Recommended tools", U["tools"], "Templates we would use, disclosed")]),
  ("Compare", [("Google Workspace vs Microsoft 365", U["03-m365"], "Priced in SGD, with a rule for choosing"), ("Google Workspace vs Zoho Mail", U["08-zoho"], "When the cheaper option is right"), ("Reseller or direct from Google", U["09-reseller"], "Three ways to buy")]),
  ("Calculate", CALC),
  ("Deals", [("Verified deals", U["deals"], "Real discounts, and what stacks"), ("Promo codes: what exists", U["01-promo"], "The 10% referral offer explained"), ("Grants", U["10-grants"], "What replaced PSG")]),
@@ -267,7 +270,7 @@ def scope_css(css, scope=".calcw"):
 def sources_box(body):
     seen, items = set(), []
     for href, text in re.findall(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>', body, re.S):
-        if "referworkspace" in href or "claude.ai" in href or href in seen: continue
+        if "referworkspace" in href or "claude.ai" in href or "gumroad.com" in href or href in seen: continue
         seen.add(href); host = urlparse(href).netloc.replace("www.", "")
         name = next((v for k, v in HOSTS.items() if host.endswith(k)), host)
         items.append(f'<li><a href="{href}" rel="nofollow">{e(name)}</a> <span>({e(host)})</span></li>')
@@ -351,7 +354,7 @@ def need(key, title, text, cta, k):
     return f'<a class="need" href="{U[key]}" data-ev="cta_click" data-k="{k}" data-pos="needs"><b>{title}</b><span>{text}</span><em>{cta}</em></a>'
 
 def home():
-    index = [{"u": U[k], "t": SHORT[k], "k": TITLE[k] + " " + DEK[k]} for k in POSTS[::-1] + ["start", "deals", "about"]] + [{"u": CALC, "t": "Google Workspace cost calculator (SGD, with GST)", "k": "calculator cost price how much team users monthly yearly"}]
+    index = [{"u": U[k], "t": SHORT[k], "k": TITLE[k] + " " + DEK[k]} for k in POSTS[::-1] + ["start", "deals", "about", "tools"]] + [{"u": CALC, "t": "Google Workspace cost calculator (SGD, with GST)", "k": "calculator cost price how much team users monthly yearly"}]
     asked = [("How much is Google Workspace for my team?", CALC), ("Is there a Google Workspace promo code?", U["01-promo"]), ("Google Workspace or Microsoft 365?", U["03-m365"]),
              ("Is free Gmail enough for a sole proprietor?", U["05-freegmail"]), ("How do I set up email on my own domain?", U["04-setup"])]
     plans = [("Business Starter", "S$9.40", "S$11.20", ["Email on your own domain", "30 GB pooled storage per user", "Meet for 100 participants"], "sole proprietors and teams that mainly need email.", ""),
@@ -422,7 +425,7 @@ def home():
 <div class="grid4 trust"><div><h3>Independent</h3><p>Not a reseller and not affiliated with Google or Microsoft. Nobody pays to appear here.</p></div>
 <div><h3>Dated and sourced</h3><p>Every price is read from the vendor's own Singapore page on a stated date and re-checked each month.</p></div>
 <div><h3>Honest about fit</h3><p>Each guide says who should not buy: Zoho Mail for email only, Microsoft 365 for desktop Excel teams.</p></div>
-<div><h3>Disclosed income only</h3><p>A referral reward from Google when a reader signs up through the disclosed link, sales of our own S$9.90 Setup Kit, and Claude usage credits from a disclosed guest pass. Nothing from Microsoft, Zoho, banks or resellers.</p></div></div>
+<div><h3>Disclosed income only</h3><p>A referral reward from Google when a reader signs up through the disclosed link, sales of our own products (the S$9.90 Setup Kit and the S$19 Email Security Fix Pack), a 10% Gumroad affiliate commission on the few third-party templates on our <a href="/p/recommended-tools-for-singapore-smes.html">Recommended tools</a> page, and Claude usage credits from a disclosed guest pass. Nothing from Microsoft, Zoho, banks or resellers.</p></div></div>
 <div class="disc" style="margin-top:56px"><div><h3 style="margin:0 0 6px;font-size:18px">Editorial and referral disclosure</h3><p>Written and maintained by the {AUTHOR["name"]}. Some pages contain a Google Workspace referral link; if you sign up through it and meet Google's eligibility requirements, Google pays Workspace SG a referral reward. There is no extra fee for using the link, and your final price is set at Google's checkout.</p></div>
 <a class="tlink" href="{U['about']}">How this site is researched and funded</a></div></div></section>
 </main><script>window.WSG_INDEX={json.dumps(index, ensure_ascii=False)};</script>""" + footer()
@@ -487,7 +490,7 @@ def notfound():
     return head("Page not found | " + NAME, "Page not found.", "/404.html") + header() + f'<main id="main" class="wrap article"><h1>Page not found</h1><p>Try the <a href="{U["start"]}">Start here</a> checklist or the <a href="/">home page</a>.</p></main>' + footer()
 
 def sitemap():
-    urls = ["/", U["start"], U["about"], U["deals"], CALC, EC] + [U[k] for k in POSTS]
+    urls = ["/", U["start"], U["about"], U["deals"], U["tools"], CALC, EC] + [U[k] for k in POSTS]
     def lm(u): return (SRC[u]["updated"][:10] if u in SRC else datetime.date.today().isoformat())
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lm(u)}</lastmod></url>" for u in urls) + "</urlset>"
 
