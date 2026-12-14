@@ -163,7 +163,7 @@
   "url": "/p/about-workspace-sg-and-how-this-site.html",
   "title": "About Workspace SG (and how this site earns money)",
   "published": "2026-12-05T16:55:36.325-08:00",
-  "updated": "2026-12-08T21:37:30.742-08:00",
+  "updated": "2026-12-14T10:00:00.000+08:00",
   "labels": [],
   "desc": "Who writes Workspace SG, how the site earns referral rewards, and how accuracy is checked.",
   "src": "FEED"
@@ -176,5 +176,14 @@
   "labels": [],
   "desc": "The five real ways to pay less for Google Workspace in Singapore in December 2026 — referral offer, Google's intro offer, annual price, UOB/DBS Start Digital, reseller seats — with what stacks and what is a myth. Checked monthly.",
   "src": "deals.html"
+ },
+ {
+  "url": "/p/recommended-tools-for-singapore-smes.html",
+  "title": "Recommended tools and templates for a Singapore small business",
+  "published": "2026-12-14T10:00:00.000+08:00",
+  "updated": "2026-12-14T10:00:00.000+08:00",
+  "labels": [],
+  "desc": "A disclosed shortlist for a Singapore small business on Google Workspace: our Setup Kit and Email Fix Pack, plus six well-reviewed Google Sheets and Notion templates and who each is for.",
+  "src": "LOCAL"
  }
 ]
