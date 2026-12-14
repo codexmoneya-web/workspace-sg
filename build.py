@@ -34,6 +34,10 @@ U = {  # key -> fixed published URL
  "start": "/p/start-here-set-up-your-singapore.html", "about": "/p/about-workspace-sg-and-how-this-site.html",
  "deals": "/p/google-workspace-deals-singapore.html"}
 CALC = "/calculator.html"
+EC = "/email-security-check.html"
+# Email Security Fix Pack on Gumroad: fill both on deploy day (product must exist, licence keys ON). Empty = buy box hidden.
+FIX_URL = os.environ.get("WSG_FIX_URL", "https://sheetdiff.gumroad.com/l/email-security-fix-pack-sg")
+FIX_PID = os.environ.get("WSG_FIX_PID", "qDIghfoxGPQylYLt46Fetw==")
 RAWFILE = {"about": "about-v2"}
 POSTS = ["13-cancel", "12-admin", "11-invoices", "10-grants", "09-reseller", "08-zoho", "07-plans", "06-migrate", "05-freegmail", "04-setup", "03-m365", "02-price", "01-promo"]
 TYPE = {"01-promo": "deals", "deals": "deals", "02-price": "compare", "03-m365": "compare", "07-plans": "compare", "08-zoho": "compare", "09-reseller": "compare"}
@@ -116,7 +120,7 @@ NEXT = {"01-promo": ["qualify", "calc", "plans"], "deals": ["calc", "plans", "co
  "11-invoices": ["calc", "pricing", "qualify"], "04-setup": ["sub", "plans", "qualify"], "05-freegmail": ["sub", "pricing", "compare"], "06-migrate": ["sub", "plans", "qualify"],
  "12-admin": ["sub", "plans", "qualify"], "13-cancel": ["plans", "pricing", "qualify"], "start": ["sub", "compare", "qualify"], "calc-page": ["qualify", "plans", "compare"]}
 NAV = [
- ("Explore", [("Start here", U["start"], "The 7-step setup checklist"), ("Business email", U["04-setup"], "Email on your own domain"), ("Google Workspace plans", U["07-plans"], "Starter, Standard or Plus"), ("Free Gmail or Workspace?", U["05-freegmail"], "For sole proprietors")]),
+ ("Explore", [("Start here", U["start"], "The 7-step setup checklist"), ("Business email", U["04-setup"], "Email on your own domain"), ("Google Workspace plans", U["07-plans"], "Starter, Standard or Plus"), ("Free Gmail or Workspace?", U["05-freegmail"], "For sole proprietors"), ("Email security check", EC, "Free SPF, DKIM, DMARC check")]),
  ("Compare", [("Google Workspace vs Microsoft 365", U["03-m365"], "Priced in SGD, with a rule for choosing"), ("Google Workspace vs Zoho Mail", U["08-zoho"], "When the cheaper option is right"), ("Reseller or direct from Google", U["09-reseller"], "Three ways to buy")]),
  ("Calculate", CALC),
  ("Deals", [("Verified deals", U["deals"], "Real discounts, and what stacks"), ("Promo codes: what exists", U["01-promo"], "The 10% referral offer explained"), ("Grants", U["10-grants"], "What replaced PSG")]),
@@ -194,7 +198,7 @@ def header():
 def footer():
     return f"""<footer class="foot"><div class="wrap"><div class="fgrid"><div><strong>{NAME}</strong><p>{TAGLINE}</p></div>
 <div><h2>Explore</h2><ul><li><a href="{U['start']}">Start here</a></li><li><a href="{U['04-setup']}">Business email</a></li><li><a href="{U['02-price']}">Google Workspace pricing</a></li></ul></div>
-<div><h2>Decide</h2><ul><li><a href="{U['03-m365']}">Compare</a></li><li><a href="{CALC}">Cost calculator</a></li><li><a href="{U['deals']}">Verified deals</a></li></ul></div>
+<div><h2>Decide</h2><ul><li><a href="{U['03-m365']}">Compare</a></li><li><a href="{CALC}">Cost calculator</a></li><li><a href="{EC}">Email security check</a></li><li><a href="{U['deals']}">Verified deals</a></li></ul></div>
 <div><h2>Site</h2><ul><li><a href="{U['about']}">About, method and disclosure</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/feed.xml">RSS</a></li></ul></div></div>
 <p class="fine">© {datetime.date.today().year} Workspace SG. Independent; not affiliated with Google LLC or Microsoft. Google Workspace is a trademark of Google LLC. Some links are referral links, disclosed on each page; the &lsquo;Start free trial&rsquo; button in the header and menu is one of them.</p></div></footer>
 <script src="/site.js" defer></script></body></html>"""
@@ -444,11 +448,46 @@ def calculator():
     out += '<main id="main" class="calc"><div class="calcw">' + art + theme + "</div>" + extra + "</main>" + footer()
     return out
 
+EC_FAQ = [
+ ("Is this check free?", "Yes. The check, the grade and the explanation of every finding are free and need no sign-up. The paid Fix Pack (S$19) adds the exact records for your domain, steps for your DNS host, a dated DMARC plan and a printable report."),
+ ("What do SPF, DKIM and DMARC do?", "SPF lists the services allowed to send email for your domain. DKIM adds a signature that proves a message was not changed and came from your provider. DMARC tells receiving servers what to do when a message fails both, and sends you reports."),
+ ("Does Cyber Essentials require DMARC?", "CSA's Cyber Essentials mark (2025 edition, clause A.4.4(d)) says email authentication protocols such as SPF, DKIM and DMARC should be implemented where email is in scope. Certification is decided by a CSA-appointed certification body; this check helps you prepare and is not an assessment."),
+ ("Do you store my domain?", "No. The check runs in your browser and asks Google Public DNS for your public DNS records. Workspace SG does not receive or keep the domain you type."),
+ ("Why is DKIM 'not found' when I have it?", "DKIM keys sit under a name chosen by your provider (a 'selector'). We check the common ones, including Google's and Microsoft's. If your provider uses another name, the check cannot see it."),
+]
+def emailcheck():
+    if not PREVIEW and BRANCH and not (FIX_URL and FIX_PID):
+        raise SystemExit("Email check: WSG_FIX_URL and WSG_FIX_PID must be set for a production build (buy box would be missing).")
+    if not (FIX_URL and FIX_PID): print("WARNING: Fix Pack not configured (WSG_FIX_URL / WSG_FIX_PID empty): buy box hidden. Local build only.")
+    title = "Free email security check for Singapore businesses (SPF, DKIM, DMARC)"
+    desc = "Check your business domain's SPF, DKIM and DMARC records in seconds, free. Plain-English results for Singapore SMEs, with the fixes for Google Workspace, Microsoft 365 and Zoho."
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in EC_FAQ]}
+    app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "SG Business Email Security Check", "url": SITE + EC, "applicationCategory": "SecurityApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"}, "publisher": {"@type": "Organization", "name": NAME}}
+    out = head(title + " | " + NAME, desc, EC, jsonld(ORG) + jsonld(app) + jsonld(faq)) + header()
+    faq_html = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in EC_FAQ)
+    out += f"""<main id="main" class="wrap article ec-page"><div class="eyebrow">Free tool</div><h1>{e(title)}</h1>
+<p class="dek">Type your business domain or email address. In a few seconds you see whether your email is protected against spoofing and set up to reach inboxes, and what to fix.</p>
+<section id="ec" class="ec" data-product-id="{e(FIX_PID)}" data-buy-url="{e(FIX_URL)}" data-ref="{e(REF)}">
+<form id="ec-form" class="ec-form" novalidate><label for="ec-domain">Your domain or business email</label><div class="ec-row"><input id="ec-domain" name="domain" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourcompany.com.sg"><button class="btn btn-primary" type="submit">Check my email security</button></div>
+<p class="small">Runs in your browser using Google Public DNS. Nothing you type is sent to or stored by Workspace SG.</p></form>
+<p id="ec-status" class="sr-only" aria-live="polite"></p><div id="ec-out"><noscript><p>This check needs JavaScript.</p></noscript></div></section>
+<h2>What the check looks at</h2>
+<ul><li><strong>MX</strong>: who receives your email (Google Workspace, Microsoft 365, Zoho or another provider).</li>
+<li><strong>SPF</strong>: one record only, a safe ending, and no more than the 10 DNS lookups the standard allows.</li>
+<li><strong>DKIM</strong>: whether a signing key is published on the common selectors, including Google&rsquo;s and Microsoft&rsquo;s.</li>
+<li><strong>DMARC</strong>: whether a policy exists, whether it is enforced (quarantine or reject) and whether you get reports.</li>
+<li><strong>DNS host</strong>: where your records are edited, so the fixes can say where to click.</li></ul>
+<p>Since 2024 Gmail and Yahoo require SPF, DKIM and DMARC from bulk senders, and missing records are a common reason business email lands in spam. Our <a href="{U['04-setup']}">business email setup guide</a> walks through each record for Google Workspace.</p>
+<h2>FAQ</h2>{faq_html}
+<p class="small">Results are DNS configuration findings at the moment you check. They do not prove that every message passes authentication, and they are not a Cyber Essentials assessment. Source for the Cyber Essentials clause: <a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/certification-for-the-cyber-essentials-mark/" rel="noopener">CSA, Certification for the Cyber Essentials mark</a> (Cyber Essentials 2025 document, clause A.4.4(d)).</p>
+{author_box()}</main><script src="/emailcheck.js" defer></script>""" + footer()
+    return out
+
 def notfound():
     return head("Page not found | " + NAME, "Page not found.", "/404.html") + header() + f'<main id="main" class="wrap article"><h1>Page not found</h1><p>Try the <a href="{U["start"]}">Start here</a> checklist or the <a href="/">home page</a>.</p></main>' + footer()
 
 def sitemap():
-    urls = ["/", U["start"], U["about"], U["deals"], CALC] + [U[k] for k in POSTS]
+    urls = ["/", U["start"], U["about"], U["deals"], CALC, EC] + [U[k] for k in POSTS]
     def lm(u): return (SRC[u]["updated"][:10] if u in SRC else datetime.date.today().isoformat())
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lm(u)}</lastmod></url>" for u in urls) + "</urlset>"
 
@@ -467,13 +506,14 @@ def main():
         page, inline_refs = article(key); p.write_text(page); report[key] = inline_refs
     (dist / "index.html").write_text(home())
     (dist / "calculator.html").write_text(calculator())
+    (dist / "email-security-check.html").write_text(emailcheck())
     (dist / "404.html").write_text(notfound())
     (dist / "sitemap.xml").write_text(sitemap()); (dist / "feed.xml").write_text(feed())
     (dist / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (dist / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n" + ("  X-Robots-Tag: noindex, nofollow\n" if PREVIEW else "") + "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
     if not PREVIEW: (dist / "12513ccf55bc96342b9d5713934a141f.txt").write_text("12513ccf55bc96342b9d5713934a141f")  # IndexNow key (Bing/Yandex ping)
     (dist / "_redirects").write_text("/search /  302\n/search/* /  302\n/feeds/posts/default /feed.xml 301\n/feeds/posts/default?alt=rss /feed.xml 301\n")
-    for f in ("site.css", "site.js", "favicon.svg"): shutil.copy(ROOT / "static" / f, dist / f)
+    for f in ("site.css", "site.js", "favicon.svg", "emailcheck.js"): shutil.copy(ROOT / "static" / f, dist / f)
     fonts = ROOT / "static/fonts"
     if not fonts.exists():  # pinned, OFL-licensed; falls back to system fonts if the registry is unreachable
         try:
