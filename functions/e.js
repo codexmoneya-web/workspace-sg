@@ -1,7 +1,7 @@
 // POST /e  — anonymous event counter. No cookies, no IP or user-agent stored, no identifiers.
 // Storage: Workers Analytics Engine dataset bound as EVENTS (optional; without the binding the event is dropped).
 // Fields kept: event name, page path, a short key (provider / CTA / calculator bucket), position on the page, country.
-const ALLOWED = new Set(['ref_click', 'cta_click', 'calc_use', 'calc_result', 'compare_view', 'finder_use', 'finder_click']);
+const ALLOWED = new Set(['ref_click', 'cta_click', 'calc_use', 'calc_result', 'compare_view', 'finder_use', 'finder_click', 'ec_check', 'ec_unlock']);
 const clean = (v, n) => String(v == null ? '' : v).replace(/[^\w\-./|+ ]/g, '').slice(0, n);
 
 export async function onRequestPost({ request, env }) {
